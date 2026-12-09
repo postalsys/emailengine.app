@@ -39,11 +39,11 @@
         <script>
             (function () {
                 var KEY = 'psysRegion';
-                var fill = function (attr, fmt, currency) {
+                var fill = function (attr, fmt, currency, root) {
                     if (!fmt || typeof fmt.usd !== 'string' || typeof fmt.eur !== 'string') {
-                        return;
+                        return false;
                     }
-                    var spans = document.querySelectorAll('[' + attr + ']');
+                    var spans = (root || document).querySelectorAll('[' + attr + ']');
                     for (var i = 0; i < spans.length; i++) {
                         var key = spans[i].getAttribute(attr);
                         var text = fmt[key === 'local' ? currency : key];
@@ -51,11 +51,61 @@
                             spans[i].textContent = text;
                         }
                     }
+                    return true;
+                };
+                var tiers = function (data, currency) {
+                    var tpl = document.getElementById('price-tiers');
+                    var box = tpl && tpl.content && tpl.parentNode;
+                    var grid = box && box.querySelector('.pricing');
+                    var lead = box && box.querySelector('.section-subtitle');
+                    if (!grid || !lead) {
+                        return;
+                    }
+                    var old = box.querySelectorAll('[data-tier]');
+                    for (var i = 0; i < old.length; i++) {
+                        old[i].parentNode.removeChild(old[i]);
+                    }
+                    var t = data.tiers && typeof data.tiers === 'object' ? data.tiers : {};
+                    var dev = t.developer && typeof t.developer === 'object' ? t.developer : null;
+                    var st = t.starter && typeof t.starter === 'object' && t.starter.formatted ? t.starter : null;
+                    if (st && (typeof st.formatted.usd !== 'string' || typeof st.formatted.eur !== 'string')) {
+                        st = null;
+                    }
+                    document.documentElement.classList.toggle('price-tiers', !!(dev || st));
+                    document.documentElement.classList.toggle('price-tiers-full', !!(dev && st));
+                    lead.hidden = !!st;
+                    if (!dev && !st) {
+                        return;
+                    }
+                    var copy = function (name, tier) {
+                        var el = tpl.content.querySelector('[data-tier="' + name + '"]').cloneNode(true);
+                        var n = el.querySelector('[data-tier-accounts]');
+                        if (n && tier && typeof tier.accounts === 'number' && tier.accounts > 0 && tier.accounts % 1 === 0) {
+                            n.textContent = String(tier.accounts);
+                        }
+                        return el;
+                    };
+                    var business = grid.querySelector('.price-card');
+                    business.insertBefore(copy('business'), business.firstChild);
+                    if (dev) {
+                        grid.insertBefore(copy('developer', dev), business);
+                    }
+                    if (st) {
+                        var card = copy('starter', st);
+                        fill('data-tier-price', st.formatted, currency, card);
+                        if (!fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency, card)) {
+                            var line = card.querySelector('.price-card__monthly');
+                            line.parentNode.removeChild(line);
+                        }
+                        grid.insertBefore(card, business);
+                        lead.parentNode.insertBefore(copy('subtitle'), lead.nextSibling);
+                    }
                 };
                 var applyPrices = function (data) {
                     var currency = data.currency === 'eur' ? 'eur' : 'usd';
                     fill('data-price', data.formatted, currency);
                     fill('data-price-monthly', data.monthly && data.monthly.formatted, currency);
+                    tiers(data, currency);
                 };
                 var apply = function (data) {
                     if (!data || typeof data !== 'object') {

@@ -45,11 +45,11 @@
         <script>
             (function () {
                 var KEY = 'psysRegion';
-                var fill = function (attr, fmt, currency) {
+                var fill = function (attr, fmt, currency, root) {
                     if (!fmt || typeof fmt.usd !== 'string' || typeof fmt.eur !== 'string') {
-                        return;
+                        return false;
                     }
-                    var spans = document.querySelectorAll('[' + attr + ']');
+                    var spans = (root || document).querySelectorAll('[' + attr + ']');
                     for (var i = 0; i < spans.length; i++) {
                         var key = spans[i].getAttribute(attr);
                         var text = fmt[key === 'local' ? currency : key];
@@ -57,11 +57,61 @@
                             spans[i].textContent = text;
                         }
                     }
+                    return true;
+                };
+                var tiers = function (data, currency) {
+                    var tpl = document.getElementById('price-tiers');
+                    var box = tpl && tpl.content && tpl.parentNode;
+                    var grid = box && box.querySelector('.pricing');
+                    var lead = box && box.querySelector('.section-subtitle');
+                    if (!grid || !lead) {
+                        return;
+                    }
+                    var old = box.querySelectorAll('[data-tier]');
+                    for (var i = 0; i < old.length; i++) {
+                        old[i].parentNode.removeChild(old[i]);
+                    }
+                    var t = data.tiers && typeof data.tiers === 'object' ? data.tiers : {};
+                    var dev = t.developer && typeof t.developer === 'object' ? t.developer : null;
+                    var st = t.starter && typeof t.starter === 'object' && t.starter.formatted ? t.starter : null;
+                    if (st && (typeof st.formatted.usd !== 'string' || typeof st.formatted.eur !== 'string')) {
+                        st = null;
+                    }
+                    document.documentElement.classList.toggle('price-tiers', !!(dev || st));
+                    document.documentElement.classList.toggle('price-tiers-full', !!(dev && st));
+                    lead.hidden = !!st;
+                    if (!dev && !st) {
+                        return;
+                    }
+                    var copy = function (name, tier) {
+                        var el = tpl.content.querySelector('[data-tier="' + name + '"]').cloneNode(true);
+                        var n = el.querySelector('[data-tier-accounts]');
+                        if (n && tier && typeof tier.accounts === 'number' && tier.accounts > 0 && tier.accounts % 1 === 0) {
+                            n.textContent = String(tier.accounts);
+                        }
+                        return el;
+                    };
+                    var business = grid.querySelector('.price-card');
+                    business.insertBefore(copy('business'), business.firstChild);
+                    if (dev) {
+                        grid.insertBefore(copy('developer', dev), business);
+                    }
+                    if (st) {
+                        var card = copy('starter', st);
+                        fill('data-tier-price', st.formatted, currency, card);
+                        if (!fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency, card)) {
+                            var line = card.querySelector('.price-card__monthly');
+                            line.parentNode.removeChild(line);
+                        }
+                        grid.insertBefore(card, business);
+                        lead.parentNode.insertBefore(copy('subtitle'), lead.nextSibling);
+                    }
                 };
                 var applyPrices = function (data) {
                     var currency = data.currency === 'eur' ? 'eur' : 'usd';
                     fill('data-price', data.formatted, currency);
                     fill('data-price-monthly', data.monthly && data.monthly.formatted, currency);
+                    tiers(data, currency);
                 };
                 var apply = function (data) {
                     if (!data || typeof data !== 'object') {
@@ -554,7 +604,7 @@
                                 <a class="btn btn--large" href="#downloads">Download and try it first</a>
                             </div>
                         </div>
-                        <div class="price-card">
+                        <div class="price-card price-card--enterprise">
                             <h3 class="price-card__title">Enterprise</h3>
                             <p class="price-card__note">
                                 The same software on different payment terms. For procurement rules the standard plans don't fit, and for deployments where an
@@ -580,6 +630,69 @@
                             </div>
                         </div>
                     </div>
+                    <template id="price-tiers">
+                        <p class="section-subtitle" data-tier="subtitle">Billed yearly or monthly. Choose by how many email accounts each server connects.</p>
+                        <div class="price-card__head" data-tier="business">
+                            <h3 class="price-card__title">Business</h3>
+                            <p class="price-card__tagline">For production at any scale</p>
+                        </div>
+                        <div class="price-card" data-tier="developer">
+                            <div class="price-card__head">
+                                <h3 class="price-card__title">Developer plan</h3>
+                                <p class="price-card__tagline">For your team's development and testing</p>
+                            </div>
+                            <p class="price-card__amount"><span class="price-card__figure">Free</span></p>
+                            <p class="price-card__monthly">with no time limit</p>
+                            <p class="price-card__note">Not for production use.</p>
+                            <ul class="price-list">
+                                <li>
+                                    <span>Up to <span data-tier-accounts>5</span> email accounts per server</span>
+                                </li>
+                                <li>One server per licence key</li>
+                                <li>Support through the AI chat</li>
+                            </ul>
+                            <p class="price-card__fine">Error reports and usage statistics are sent to Postal Systems.</p>
+                            <div class="btn-row">
+                                <a
+                                    class="btn btn--large plausible-event-name=Developer+Plan"
+                                    href="https://postalsys.com/developer"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >Get the Developer plan</a
+                                >
+                            </div>
+                        </div>
+                        <div class="price-card" data-tier="starter">
+                            <div class="price-card__head">
+                                <h3 class="price-card__title">Starter</h3>
+                                <p class="price-card__tagline">For production with a few accounts</p>
+                            </div>
+                            <p class="price-card__amount">
+                                <span class="price-card__figure" data-tier-price="local"></span>
+                                <span class="price-card__period">/ year</span>
+                            </p>
+                            <p class="price-card__monthly">or <span data-tier-price-monthly="local"></span> / month</p>
+                            <p class="price-card__note">Billed yearly or monthly. Prices exclude VAT where applicable.</p>
+                            <ul class="price-list">
+                                <li>
+                                    <span>Up to <span data-tier-accounts>25</span> email accounts per server</span>
+                                </li>
+                                <li>Up to 6 servers, one per licence key</li>
+                                <li>All updates while your subscription is active</li>
+                                <li>Email support</li>
+                            </ul>
+                            <p class="price-card__fine">Usage statistics are sent to Postal Systems.</p>
+                            <div class="btn-row">
+                                <a
+                                    class="btn btn--large plausible-event-name=Get+Licence plausible-event-tier=Starter"
+                                    href="https://postalsys.com/plans"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >Get a Starter licence</a
+                                >
+                            </div>
+                        </div>
+                    </template>
                 </div>
             </section>
 
