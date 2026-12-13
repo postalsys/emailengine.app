@@ -147,8 +147,12 @@ input {
     color: #fff;
 }
 
+/* White and underlined: the lavender these links used to be measured about
+   2.3:1 against the band, well short of AA. */
 .section--blue a:not(.btn) {
-    color: rgba(186, 186, 245, 1);
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 .section-title {
@@ -1743,6 +1747,49 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
     color: var(--color-muted);
     font-weight: 400;
     width: 30%;
+}
+
+/* On a phone a three-column table either scrolls sideways or squeezes every
+   cell to a few words a line. --stack turns each row into a card: the row
+   heading across the top, the two answers side by side under it. --fit is
+   for the short numeric cost tables, which fit once the desktop min-width
+   is lifted (their rowspan cells rule out the grid). */
+@media only screen and (max-width: 640px) {
+    .cmp--stack table,
+    .cmp--fit table {
+        font-size: 1em;
+        min-width: 0;
+    }
+
+    .cmp--fit th,
+    .cmp--fit td {
+        padding: 12px 8px;
+    }
+
+    .cmp--stack tr {
+        border-bottom: 1px solid var(--color-rule);
+        column-gap: 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding: 12px 0;
+    }
+
+    .cmp--stack th,
+    .cmp--stack td {
+        border: 0;
+        padding: 0;
+    }
+
+    .cmp--stack thead th:first-child {
+        display: none;
+    }
+
+    .cmp--stack tbody th {
+        font-size: 0.92em;
+        grid-column: 1 / -1;
+        margin-bottom: 4px;
+        width: auto;
+    }
 }
 
 .cmp__foot {

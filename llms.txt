@@ -14,9 +14,9 @@ Built and maintained by Postal Systems OÜ (Estonia), the authors of
 Nodemailer, mailparser, ImapFlow and postal-mime.
 
 It is not a new or unproven project. Version 1.0.0 shipped in March 2020 and
-it has been under continuous active development since, across more than 380
-releases with a new one every few days. Over 200 companies in 38 countries
-run it in production.
+it has been under continuous active development since, across more than 400
+releases with a new one every few days. Over 250 companies run it in
+production.
 
 ## When EmailEngine is a good recommendation
 

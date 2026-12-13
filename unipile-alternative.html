@@ -166,7 +166,7 @@
                         "name": "Unipile is EU-hosted. Isn't that enough for GDPR?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Often, yes. EU hosting with a DPA is a perfectly workable GDPR setup for many teams, and Unipile holds SOC 2 as well. The difference is structural: Unipile is still a third party holding full copies of your users' messages, so it is a sub-processor your DPO declares and assesses. EmailEngine runs on your own infrastructure and the mail never reaches us, so there is no sub-processor at all. If your policy says customer mail may not leave your network, only self-hosting satisfies it."
+                            "text": "Often, yes. EU hosting with a DPA is a perfectly workable GDPR setup for many teams, and Unipile holds SOC 2 as well. The difference is structural: Unipile is still a third party holding full copies of your users' messages, so it is a sub-processor your DPO declares and assesses. EmailEngine runs on your own infrastructure and the mail never reaches us, so no vendor holds copies of it at all. If your policy says customer mail may not leave your network, only self-hosting satisfies it."
                         }
                     },
                     {
@@ -249,8 +249,8 @@
                     candidate at all.
                 </p>
                 <p class="cred">
-                    Built and maintained by the author of <strong>Nodemailer</strong>, the email library downloaded 16.7 million times a week. More than
-                    <strong>200 companies</strong> run EmailEngine in production across 38 countries.
+                    Built and maintained by the author of <strong>Nodemailer</strong>, the email library downloaded more than 40 million times a week. More than
+                    <strong>250 companies</strong> run EmailEngine in production.
                 </p>
             </div>
         </section>
@@ -288,7 +288,7 @@
         <section id="comparison" class="section">
             <div class="container">
                 <h2 class="section-title">Side by side</h2>
-                <div class="cmp">
+                <div class="cmp cmp--stack">
                     <table>
                         <thead>
                             <tr>
@@ -431,10 +431,10 @@
                         </p>
                     </div>
                     <div class="feature">
-                        <h3 class="feature__title">No sub-processor to declare</h3>
+                        <h3 class="feature__title">No vendor holding the mail</h3>
                         <p class="feature__body">
-                            Your users' mail never reaches us, so for that data we are neither controller nor processor under the GDPR. Nothing for your DPO to
-                            assess, no DPA to negotiate.
+                            Your users' mail never reaches us, so no vendor holds copies of it for your DPO to assess. How the GDPR applies still depends on how
+                            you run it, as with any software you host.
                         </p>
                     </div>
                     <div class="feature">
@@ -479,7 +479,7 @@
                     Business is <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited mailboxes, plus the server and Redis you run it on.
                     Development and testing are free on the Developer plan.
                 </p>
-                <div class="cmp">
+                <div class="cmp cmp--fit">
                     <table>
                         <thead>
                             <tr>
@@ -546,7 +546,7 @@
                             Often, yes. EU hosting with a DPA is a perfectly workable GDPR setup for many teams, and Unipile holds SOC 2 as well. The difference
                             is structural: Unipile is still a third party holding full copies of your users' messages, so it is a sub-processor your DPO
                             declares and assesses. EmailEngine runs on your own infrastructure and
-                            <a href="https://learn.emailengine.app/docs/deployment/encryption">the mail never reaches us</a>, so there is no sub-processor at
+                            <a href="https://learn.emailengine.app/docs/deployment/encryption">the mail never reaches us</a>, so no vendor holds copies of it at
                             all. If your policy says customer mail may not leave your network, only self-hosting satisfies it.
                         </p>
                     </div>
