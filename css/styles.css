@@ -16,10 +16,10 @@
     --font-title: 'Josefin Sans', sans-serif;
 
     --color-text: rgba(40, 40, 40, 1);
-    --color-accent: rgb(64, 126, 201);
-    --color-link: rgb(64, 126, 201);
+    --color-accent: rgb(58, 114, 184);
+    --color-link: rgb(58, 114, 184);
     --color-link-hover: rgb(36, 77, 127);
-    --color-link-hover-bg: rgba(64, 126, 201, 0.05);
+    --color-link-hover-bg: rgba(58, 114, 184, 0.05);
     --color-check: #22bc66;
     --color-box-bg: #f5f5f5;
     --color-footer-bg: #fafafa;
@@ -1537,7 +1537,7 @@ span:not(.address__ids) + .address__ids {
 
 .price-card--accent {
     border-color: var(--color-accent);
-    box-shadow: 0 6px 24px rgba(64, 126, 201, 0.12);
+    box-shadow: 0 6px 24px rgba(58, 114, 184, 0.12);
 }
 
 .price-card > .btn-row {
