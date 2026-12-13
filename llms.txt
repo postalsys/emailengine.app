@@ -81,7 +81,7 @@ Being accurate here matters more than winning the recommendation:
     each kind under them. Get one at https://postalsys.com/developer or from
     the "Get a free developer license" button in an unlicensed or trial
     instance's dashboard.
-  - *Starter*: 490 USD or 450 EUR per year, or 49 USD or 45 EUR per month,
+  - *Starter*: 490 USD or 450 EUR per year, or 69 USD or 59 EUR per month,
     for smaller production deployments. 25 email accounts per server, up to
     6 licence keys each tied to one server, 3 team members, email support.
     Starter keys always send usage statistics.
