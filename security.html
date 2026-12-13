@@ -433,8 +433,9 @@
                     <div class="feature">
                         <h3 class="feature__title">An anonymised feature digest</h3>
                         <p class="feature__body">
-                            Alongside validation, an optional digest reports which features are enabled and coarse order-of-magnitude buckets rather than raw
-                            counts. It never contains addresses, URLs, credentials or message data, and <code>EENGINE_BEACON_DISABLED</code> turns it off.
+                            Alongside validation, a digest reports which features are enabled and coarse order-of-magnitude buckets rather than raw counts. It
+                            never contains addresses, URLs, credentials or message data. <code>EENGINE_BEACON_DISABLED</code> turns it off, trial installs
+                            included, except under Developer plan and Starter keys, which always send it.
                         </p>
                     </div>
                     <div class="feature">
@@ -453,16 +454,21 @@
                         </p>
                     </div>
                     <div class="feature">
-                        <h3 class="feature__title">Error reporting is opt-in</h3>
+                        <h3 class="feature__title">Error reporting, and when it is required</h3>
                         <p class="feature__body">
-                            Sentry error reporting is off until you enable it, and you can point it at your own self-hosted Sentry instead of ours.
+                            Sentry error reporting is off until you enable it, and you can point it at your own self-hosted Sentry instead of ours. A trial
+                            licence switches reporting to ours on by default, and you can switch it off again. Developer plan keys always send error reports to
+                            Postal Systems, scrubbed first: email addresses, hostnames and domain names, IP addresses, web addresses, quoted text such as
+                            subjects and folder names, the server's name, and all request, user and message details are removed. What remains is the error type
+                            and its scrubbed message, the stack trace of EmailEngine's own code, the EmailEngine and Node.js versions, the operating system, the
+                            server ID and a short licence key fingerprint.
                         </p>
                     </div>
                     <div class="feature">
                         <h3 class="feature__title">And nothing else</h3>
                         <p class="feature__body">
-                            No telemetry beyond the digest above, no analytics, no content ever. The source is available, so this claim is verifiable rather
-                            than contractual: grep it.
+                            No telemetry beyond the digest and error reports above, no analytics, no content ever. The source is available, so this claim is
+                            verifiable rather than contractual: grep it.
                         </p>
                     </div>
                 </div>

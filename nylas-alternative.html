@@ -7,7 +7,7 @@
         <title>EmailEngine vs Nylas: The Self-Hosted Nylas Alternative</title>
         <meta
             name="description"
-            content="EmailEngine and Nylas compared: self-hosted vs managed SaaS, flat annual pricing vs per-account billing, metadata-only storage vs full message copies. Including where Nylas is the better choice."
+            content="EmailEngine and Nylas compared: self-hosted vs managed SaaS, a free Developer plan and flat plans vs per-account billing, metadata-only storage vs full message copies. Including where Nylas is the better choice."
         />
         <meta name="robots" content="max-image-preview:large" />
 
@@ -20,14 +20,14 @@
         <meta property="og:locale" content="en_US" />
         <meta property="og:url" content="https://emailengine.app/nylas-alternative" />
         <meta property="og:title" content="EmailEngine vs Nylas: The Self-Hosted Nylas Alternative" />
-        <meta property="og:description" content="Self-hosted vs managed SaaS, flat annual pricing vs per-account billing, and where each one wins." />
+        <meta property="og:description" content="Self-hosted vs managed SaaS, flat plans vs per-account billing, and where each one wins." />
         <meta property="og:image" content="https://emailengine.app/images/og-cover.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@emailengine" />
         <meta name="twitter:title" content="EmailEngine vs Nylas: The Self-Hosted Nylas Alternative" />
-        <meta name="twitter:description" content="Self-hosted vs managed SaaS, flat annual pricing vs per-account billing, and where each one wins." />
+        <meta name="twitter:description" content="Self-hosted vs managed SaaS, flat plans vs per-account billing, and where each one wins." />
         <meta name="twitter:image" content="https://emailengine.app/images/og-cover.png" />
 
         <link rel="stylesheet" href="/css/styles.css" />
@@ -54,52 +54,21 @@
                     return true;
                 };
                 var tiers = function (data, currency) {
-                    var tpl = document.getElementById('price-tiers');
-                    var box = tpl && tpl.content && tpl.parentNode;
-                    var grid = box && box.querySelector('.pricing');
-                    var lead = box && box.querySelector('.section-subtitle');
-                    if (!grid || !lead) {
-                        return;
-                    }
-                    var old = box.querySelectorAll('[data-tier]');
-                    for (var i = 0; i < old.length; i++) {
-                        old[i].parentNode.removeChild(old[i]);
-                    }
                     var t = data.tiers && typeof data.tiers === 'object' ? data.tiers : {};
-                    var dev = t.developer && typeof t.developer === 'object' ? t.developer : null;
-                    var st = t.starter && typeof t.starter === 'object' && t.starter.formatted ? t.starter : null;
-                    if (st && (typeof st.formatted.usd !== 'string' || typeof st.formatted.eur !== 'string')) {
-                        st = null;
-                    }
-                    document.documentElement.classList.toggle('price-tiers', !!(dev || st));
-                    document.documentElement.classList.toggle('price-tiers-full', !!(dev && st));
-                    lead.hidden = !!st;
-                    if (!dev && !st) {
-                        return;
-                    }
-                    var copy = function (name, tier) {
-                        var el = tpl.content.querySelector('[data-tier="' + name + '"]').cloneNode(true);
-                        var n = el.querySelector('[data-tier-accounts]');
-                        if (n && tier && typeof tier.accounts === 'number' && tier.accounts > 0 && tier.accounts % 1 === 0) {
-                            n.textContent = String(tier.accounts);
+                    var names = ['developer', 'starter'];
+                    for (var i = 0; i < names.length; i++) {
+                        var tier = t[names[i]];
+                        if (!tier || typeof tier.accounts !== 'number' || tier.accounts <= 0 || tier.accounts % 1 !== 0) {
+                            continue;
                         }
-                        return el;
-                    };
-                    var business = grid.querySelector('.price-card');
-                    business.insertBefore(copy('business'), business.firstChild);
-                    if (dev) {
-                        grid.insertBefore(copy('developer', dev), business);
-                    }
-                    if (st) {
-                        var card = copy('starter', st);
-                        fill('data-tier-price', st.formatted, currency, card);
-                        if (!fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency, card)) {
-                            var line = card.querySelector('.price-card__monthly');
-                            line.parentNode.removeChild(line);
+                        var spans = document.querySelectorAll('[data-tier-accounts="' + names[i] + '"]');
+                        for (var j = 0; j < spans.length; j++) {
+                            spans[j].textContent = String(tier.accounts);
                         }
-                        grid.insertBefore(card, business);
-                        lead.parentNode.insertBefore(copy('subtitle'), lead.nextSibling);
                     }
+                    var st = t.starter && typeof t.starter === 'object' ? t.starter : {};
+                    fill('data-tier-price', st.formatted, currency);
+                    fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency);
                 };
                 var applyPrices = function (data) {
                     var currency = data.currency === 'eur' ? 'eur' : 'usd';
@@ -153,7 +122,7 @@
                 "@id": "https://emailengine.app/nylas-alternative",
                 "url": "https://emailengine.app/nylas-alternative",
                 "name": "EmailEngine vs Nylas: The Self-Hosted Nylas Alternative",
-                "description": "EmailEngine and Nylas compared: self-hosted vs managed SaaS, flat annual pricing vs per-account billing, metadata-only storage vs full message copies.",
+                "description": "EmailEngine and Nylas compared: self-hosted vs managed SaaS, a free Developer plan and flat plans vs per-account billing, metadata-only storage vs full message copies.",
                 "about": { "@id": "https://emailengine.app/#software" },
                 "publisher": { "@id": "https://emailengine.app/#organization" },
                 "breadcrumb": {
@@ -175,7 +144,7 @@
                         "name": "Is EmailEngine a drop-in replacement for Nylas?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "No. Both are REST APIs over the same underlying mailboxes, so the concepts map directly: accounts, messages, folders, sending, webhooks. But the endpoints and payloads differ, and anything Nylas computes in its cloud, such as universal threading or calendar sync, you would either drop or rebuild. Plan a migration, not a search-and-replace."
+                            "text": "No. Both are REST APIs over the same underlying mailboxes, so the concepts map directly: accounts, messages, folders, sending, webhooks. But the endpoints and payloads differ, and anything Nylas computes in its cloud, such as universal threading or its scheduling product, you would either drop or rebuild. Plan a migration, not a search-and-replace."
                         }
                     },
                     {
@@ -199,7 +168,7 @@
                         "name": "Does EmailEngine have a calendar API?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "No. EmailEngine is email only: it parses calendar invites out of incoming messages, but it has no calendar, contacts or scheduling API. If calendar is a core requirement, use Nylas or a calendar-specific service alongside."
+                            "text": "Yes, since version 2.93.0. EmailEngine reads and changes the calendars, contacts and tasks of the accounts it already holds, through Microsoft Graph, Google's APIs and CalDAV/CardDAV, with free/busy, invitation replies and change webhooks. What it does not have is a scheduling product: there are no booking pages, so if scheduling is the core of what you build, Nylas covers that and EmailEngine does not."
                         }
                     },
                     {
@@ -207,7 +176,7 @@
                         "name": "How do the costs actually compare?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "EmailEngine is 1,450 USD or 1,200 EUR per year, flat, for unlimited mailboxes, plus the server and Redis you run it on. Nylas publishes per-account pricing: as of mid-2026, a base fee plus roughly 1.50 to 2 USD per connected account per month on the full platform. Around sixty to seventy-five connected accounts the bills cross, and past that the gap grows linearly with your user count. Both pricing pages change; check them rather than this paragraph."
+                            "text": "EmailEngine has three plans, plus the server and Redis you run it on. The Developer plan is free for development and testing. Starter is 490 USD or 450 EUR per year for up to 25 email accounts per server, and Business is 1,450 USD or 1,200 EUR per year, flat, for unlimited mailboxes. Nylas publishes per-account pricing: as of mid-2026, a base fee plus roughly 1.50 to 2 USD per connected account per month on the full platform. Under about twenty accounts Nylas is the smaller bill, Starter is the smaller one from there up to its 25 per server, and Business from about sixty to seventy-five accounts, after which the gap grows linearly with your user count. Both pricing pages change; check them rather than this paragraph."
                         }
                     },
                     {
@@ -215,7 +184,7 @@
                         "name": "What are the main alternatives to Nylas?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Broadly two kinds. Other managed, per-account APIs such as Unipile keep the hosted model and swap one vendor for another, which matters most if you also need channels like LinkedIn or WhatsApp. EmailEngine is the other kind: self-hosted, a flat annual fee, and no third party ever holding your users' mail. So the real question behind Nylas alternatives is whether you want to leave managed hosting or just change managed vendors."
+                            "text": "Broadly two kinds. Other managed, per-account APIs such as Unipile keep the hosted model and swap one vendor for another, which matters most if you also need channels like LinkedIn or WhatsApp. EmailEngine is the other kind: self-hosted, flat plans with a free one for development, and no third party ever holding your users' mail. So the real question behind Nylas alternatives is whether you want to leave managed hosting or just change managed vendors."
                         }
                     }
                 ]
@@ -299,8 +268,9 @@
                     <div class="card">
                         <h3 class="card__title">How the bill scales</h3>
                         <p class="card__body">
-                            Nylas bills per connected account per month, so the cost tracks your customer count. EmailEngine is
-                            <span data-price="local">$1,450 or €1,200</span> a year, flat, whether you connect fifty mailboxes or fifty thousand.
+                            Nylas bills per connected account per month, so the cost tracks your customer count. EmailEngine is free for development, and its
+                            Business plan is <span data-price="local">$1,450 or €1,200</span> a year, flat, whether you connect fifty mailboxes or fifty
+                            thousand.
                         </p>
                     </div>
                     <div class="card">
@@ -339,7 +309,10 @@
                             </tr>
                             <tr>
                                 <th scope="row">Pricing model</th>
-                                <td><span data-price="local">$1,450 / €1,200</span> a year, flat, unlimited mailboxes</td>
+                                <td>
+                                    Free Developer plan; Starter <span data-tier-price="local">$490 / €450</span> a year for 25 accounts per server; Business
+                                    <span data-price="local">$1,450 / €1,200</span> a year, unlimited
+                                </td>
                                 <td>Base fee plus a charge per connected account per month</td>
                             </tr>
                             <tr>
@@ -359,8 +332,8 @@
                             </tr>
                             <tr>
                                 <th scope="row">Calendar and contacts</th>
-                                <td>Email only; calendar invites are parsed out of messages</td>
-                                <td>Full calendar, contacts and scheduling APIs</td>
+                                <td>Calendars, contacts and tasks over Graph, Google and CalDAV/CardDAV, read live; no scheduling product</td>
+                                <td>Calendar and contacts APIs, plus the Scheduler product</td>
                             </tr>
                             <tr>
                                 <th scope="row">Compliance</th>
@@ -413,8 +386,11 @@
                         </p>
                     </div>
                     <div class="feature">
-                        <h3 class="feature__title">Calendar and scheduling</h3>
-                        <p class="feature__body">Full calendar, contacts and scheduling APIs. EmailEngine does email, and only email.</p>
+                        <h3 class="feature__title">Scheduling</h3>
+                        <p class="feature__body">
+                            Nylas offers Scheduler, a scheduling product with booking pages. EmailEngine reads and writes calendars and answers free/busy
+                            queries, but has no scheduling product of its own.
+                        </p>
                     </div>
                     <div class="feature">
                         <h3 class="feature__title">Parallel reads at scale</h3>
@@ -445,8 +421,8 @@
             <div class="container">
                 <h2 class="section-title">Where EmailEngine is the stronger choice</h2>
                 <p class="section-subtitle section-subtitle--spaced">
-                    Everything below follows from the same two decisions: the software runs on your hardware, and the price does not know how many mailboxes you
-                    have.
+                    Everything below follows from the same two decisions: the software runs on your hardware, and the price is a flat plan rather than a meter
+                    on your mailboxes.
                 </p>
                 <div class="feature-grid">
                     <div class="feature">
@@ -466,8 +442,8 @@
                     <div class="feature">
                         <h3 class="feature__title">The bill ignores your growth</h3>
                         <p class="feature__body">
-                            Adding your thousandth customer costs the same as adding your tenth: nothing. Per-account pricing makes your email vendor a
-                            percentage of your revenue; a flat fee makes it a line item.
+                            On the Business plan, adding your thousandth customer costs the same as adding your tenth: nothing. Per-account pricing makes your
+                            email vendor a percentage of your revenue; a flat fee makes it a line item.
                         </p>
                     </div>
                     <div class="feature">
@@ -486,8 +462,8 @@
                     <div class="feature">
                         <h3 class="feature__title">Every environment covered</h3>
                         <p class="feature__body">
-                            Production, staging, development and CI all run under one subscription, with as many instances and licence keys as you need. Nothing
-                            meters your test suite.
+                            Production, staging, development and CI all run under one Business subscription, with as many instances and licence keys as you
+                            need, and the Developer plan is free before you pay for anything. Nothing meters your test suite.
                         </p>
                     </div>
                 </div>
@@ -496,12 +472,14 @@
 
         <section id="pricing-math" class="section">
             <div class="container">
-                <h2 class="section-title">Nylas pricing vs a flat fee</h2>
+                <h2 class="section-title">Nylas pricing vs EmailEngine's plans</h2>
                 <p class="section-subtitle section-subtitle--spaced">
                     Both vendors publish their prices, so this is just multiplication. As of mid-2026, Nylas' full platform starts at $15 a month including five
                     connected accounts, then roughly $1.50 to $2 for each further account per month;
-                    <a href="https://www.nylas.com/pricing/" rel="nofollow">check the current rates</a>. EmailEngine is
-                    <a href="/#pricing"><span data-price="local">$1,450 or €1,200</span> a year</a>, flat, plus the server and Redis you run it on.
+                    <a href="https://www.nylas.com/pricing/" rel="nofollow">check the current rates</a>. EmailEngine's <a href="/#pricing">Starter plan</a> is
+                    <span data-tier-price="local">$490 or €450</span> a year for up to 25 email accounts per server, and Business is
+                    <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited mailboxes, plus the server and Redis you run it on. Development
+                    and testing are free on the Developer plan.
                 </p>
                 <div class="cmp">
                     <table>
@@ -514,9 +492,18 @@
                         </thead>
                         <tbody>
                             <tr>
+                                <th scope="row">10</th>
+                                <td>≈ $270 to 300</td>
+                                <td rowspan="2"><span data-tier-price="local">$490</span> on Starter</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">25</th>
+                                <td>≈ $540 to 660</td>
+                            </tr>
+                            <tr>
                                 <th scope="row">100</th>
                                 <td>≈ $1,890 to 2,460</td>
-                                <td rowspan="3"><span data-price="local">$1,450</span> flat</td>
+                                <td rowspan="3"><span data-price="local">$1,450</span> on Business, flat</td>
                             </tr>
                             <tr>
                                 <th scope="row">500</th>
@@ -530,10 +517,10 @@
                     </table>
                 </div>
                 <p class="cmp__foot">
-                    The bills cross between about sixty and seventy-five mailboxes, and past that the gap grows linearly with your customer count. What the
-                    per-account fee buys is real: someone else runs the infrastructure, holds the certifications and carries the pager. Under about thirty
-                    mailboxes with no ops capacity, that trade favours Nylas. Add your own infrastructure and operating time to EmailEngine's column before
-                    deciding.
+                    Under about twenty mailboxes Nylas is the smaller bill. Starter is the smaller one from there up to its 25 accounts per server, and Business
+                    from about sixty to seventy-five mailboxes, after which the gap grows linearly with your customer count. Between those two points,
+                    per-account billing is cheaper on price alone. What the per-account fee buys is real: someone else runs the infrastructure, holds the
+                    certifications and carries the pager. Add your own infrastructure and operating time to EmailEngine's column before deciding.
                 </p>
             </div>
         </section>
@@ -546,8 +533,8 @@
                         <h3>Is EmailEngine a drop-in replacement for Nylas?</h3>
                         <p>
                             No. Both are REST APIs over the same underlying mailboxes, so the concepts map directly: accounts, messages, folders, sending,
-                            webhooks. But the endpoints and payloads differ, and anything Nylas computes in its cloud, such as universal threading or calendar
-                            sync, you would either drop or rebuild. Plan a migration, not a search-and-replace.
+                            webhooks. But the endpoints and payloads differ, and anything Nylas computes in its cloud, such as universal threading or its
+                            scheduling product, you would either drop or rebuild. Plan a migration, not a search-and-replace.
                         </p>
                     </div>
                     <div class="faq-item">
@@ -570,17 +557,23 @@
                     <div class="faq-item">
                         <h3>Does EmailEngine have a calendar API?</h3>
                         <p>
-                            No. EmailEngine is email only: it parses calendar invites out of incoming messages, but it has no calendar, contacts or scheduling
-                            API. If calendar is a core requirement, use Nylas or a calendar-specific service alongside.
+                            Yes, since version 2.93.0. EmailEngine reads and changes the
+                            <a href="https://learn.emailengine.app/docs/calendars-contacts">calendars, contacts and tasks</a> of the accounts it already holds,
+                            through Microsoft Graph, Google's APIs and CalDAV/CardDAV, with free/busy, invitation replies and change webhooks. What it does not
+                            have is a scheduling product: there are no booking pages, so if scheduling is the core of what you build, Nylas covers that and
+                            EmailEngine does not.
                         </p>
                     </div>
                     <div class="faq-item">
                         <h3>How do the costs actually compare?</h3>
                         <p>
-                            EmailEngine is <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited mailboxes, plus the server and Redis you
-                            run it on. Nylas publishes per-account pricing: as of mid-2026, a base fee plus roughly $1.50 to $2 per connected account per month
-                            on the full platform. Around sixty to seventy-five connected accounts the bills cross, and past that the gap grows linearly with
-                            your user count. Both pricing pages change; check them rather than this paragraph.
+                            EmailEngine has three plans, plus the server and Redis you run it on. The Developer plan is free for development and testing.
+                            Starter is <span data-tier-price="local">$490 or €450</span> a year for up to 25 email accounts per server, and Business is
+                            <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited mailboxes. Nylas publishes per-account pricing: as of
+                            mid-2026, a base fee plus roughly $1.50 to $2 per connected account per month on the full platform. Under about twenty accounts
+                            Nylas is the smaller bill, Starter is the smaller one from there up to its 25 per server, and Business from about sixty to
+                            seventy-five accounts, after which the gap grows linearly with your user count. Both pricing pages change; check them rather than
+                            this paragraph.
                         </p>
                     </div>
                     <div class="faq-item">
@@ -588,8 +581,8 @@
                         <p>
                             Broadly two kinds. Other managed, per-account APIs keep the hosted model and swap one vendor for another;
                             <a href="/unipile-alternative">Unipile</a> is the closest, especially if you also need channels like LinkedIn or WhatsApp.
-                            EmailEngine is the other kind: self-hosted, a flat annual fee, and no third party ever holding your users' mail. So the real
-                            question behind "Nylas alternatives" is whether you want to leave managed hosting or just change managed vendors.
+                            EmailEngine is the other kind: self-hosted, flat plans with a free one for development, and no third party ever holding your users'
+                            mail. So the real question behind "Nylas alternatives" is whether you want to leave managed hosting or just change managed vendors.
                         </p>
                     </div>
                 </div>
@@ -602,7 +595,7 @@
                     <h2 class="section-title">The trial needs less commitment than this page did</h2>
                     <p class="section-subtitle">
                         Download EmailEngine, start a 14-day trial from your own dashboard, and point your Nylas integration's test suite at it. No sign-up, no
-                        credit card, no sales call.
+                        credit card, no sales call. When the trial ends, the free Developer plan keeps your test server running.
                     </p>
                 </div>
                 <div class="btn-row">

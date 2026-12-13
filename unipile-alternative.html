@@ -7,7 +7,7 @@
         <title>EmailEngine vs Unipile: A Self-Hosted Unipile Alternative</title>
         <meta
             name="description"
-            content="EmailEngine and Unipile compared: email-only self-hosted vs multi-channel managed SaaS, flat annual pricing vs per-account billing. Including where Unipile is the better choice."
+            content="EmailEngine and Unipile compared: a self-hosted email and calendar API vs multi-channel managed SaaS, flat plans with a free Developer plan vs per-account billing. Including where Unipile is the better choice."
         />
         <meta name="robots" content="max-image-preview:large" />
 
@@ -22,7 +22,7 @@
         <meta property="og:title" content="EmailEngine vs Unipile: A Self-Hosted Unipile Alternative" />
         <meta
             property="og:description"
-            content="Email-only self-hosted vs multi-channel managed SaaS, flat annual pricing vs per-account billing, and where each one wins."
+            content="Self-hosted email and calendars vs multi-channel managed SaaS, flat plans vs per-account billing, and where each one wins."
         />
         <meta property="og:image" content="https://emailengine.app/images/og-cover.png" />
         <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
         <meta name="twitter:title" content="EmailEngine vs Unipile: A Self-Hosted Unipile Alternative" />
         <meta
             name="twitter:description"
-            content="Email-only self-hosted vs multi-channel managed SaaS, flat annual pricing vs per-account billing, and where each one wins."
+            content="Self-hosted email and calendars vs multi-channel managed SaaS, flat plans vs per-account billing, and where each one wins."
         />
         <meta name="twitter:image" content="https://emailengine.app/images/og-cover.png" />
 
@@ -60,52 +60,21 @@
                     return true;
                 };
                 var tiers = function (data, currency) {
-                    var tpl = document.getElementById('price-tiers');
-                    var box = tpl && tpl.content && tpl.parentNode;
-                    var grid = box && box.querySelector('.pricing');
-                    var lead = box && box.querySelector('.section-subtitle');
-                    if (!grid || !lead) {
-                        return;
-                    }
-                    var old = box.querySelectorAll('[data-tier]');
-                    for (var i = 0; i < old.length; i++) {
-                        old[i].parentNode.removeChild(old[i]);
-                    }
                     var t = data.tiers && typeof data.tiers === 'object' ? data.tiers : {};
-                    var dev = t.developer && typeof t.developer === 'object' ? t.developer : null;
-                    var st = t.starter && typeof t.starter === 'object' && t.starter.formatted ? t.starter : null;
-                    if (st && (typeof st.formatted.usd !== 'string' || typeof st.formatted.eur !== 'string')) {
-                        st = null;
-                    }
-                    document.documentElement.classList.toggle('price-tiers', !!(dev || st));
-                    document.documentElement.classList.toggle('price-tiers-full', !!(dev && st));
-                    lead.hidden = !!st;
-                    if (!dev && !st) {
-                        return;
-                    }
-                    var copy = function (name, tier) {
-                        var el = tpl.content.querySelector('[data-tier="' + name + '"]').cloneNode(true);
-                        var n = el.querySelector('[data-tier-accounts]');
-                        if (n && tier && typeof tier.accounts === 'number' && tier.accounts > 0 && tier.accounts % 1 === 0) {
-                            n.textContent = String(tier.accounts);
+                    var names = ['developer', 'starter'];
+                    for (var i = 0; i < names.length; i++) {
+                        var tier = t[names[i]];
+                        if (!tier || typeof tier.accounts !== 'number' || tier.accounts <= 0 || tier.accounts % 1 !== 0) {
+                            continue;
                         }
-                        return el;
-                    };
-                    var business = grid.querySelector('.price-card');
-                    business.insertBefore(copy('business'), business.firstChild);
-                    if (dev) {
-                        grid.insertBefore(copy('developer', dev), business);
-                    }
-                    if (st) {
-                        var card = copy('starter', st);
-                        fill('data-tier-price', st.formatted, currency, card);
-                        if (!fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency, card)) {
-                            var line = card.querySelector('.price-card__monthly');
-                            line.parentNode.removeChild(line);
+                        var spans = document.querySelectorAll('[data-tier-accounts="' + names[i] + '"]');
+                        for (var j = 0; j < spans.length; j++) {
+                            spans[j].textContent = String(tier.accounts);
                         }
-                        grid.insertBefore(card, business);
-                        lead.parentNode.insertBefore(copy('subtitle'), lead.nextSibling);
                     }
+                    var st = t.starter && typeof t.starter === 'object' ? t.starter : {};
+                    fill('data-tier-price', st.formatted, currency);
+                    fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency);
                 };
                 var applyPrices = function (data) {
                     var currency = data.currency === 'eur' ? 'eur' : 'usd';
@@ -159,7 +128,7 @@
                 "@id": "https://emailengine.app/unipile-alternative",
                 "url": "https://emailengine.app/unipile-alternative",
                 "name": "EmailEngine vs Unipile: A Self-Hosted Unipile Alternative",
-                "description": "EmailEngine and Unipile compared: email-only self-hosted vs multi-channel managed SaaS, flat annual pricing vs per-account billing.",
+                "description": "EmailEngine and Unipile compared: a self-hosted email and calendar API vs multi-channel managed SaaS, flat plans with a free Developer plan vs per-account billing.",
                 "about": { "@id": "https://emailengine.app/#software" },
                 "publisher": { "@id": "https://emailengine.app/#organization" },
                 "breadcrumb": {
@@ -181,7 +150,7 @@
                         "name": "Is EmailEngine a drop-in replacement for Unipile?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "For the email part, the concepts map: accounts, messages, folders, sending, webhooks, all over REST, though endpoints and payloads differ. For everything else Unipile does (LinkedIn, WhatsApp, Instagram, Messenger, calendar), there is no EmailEngine equivalent to migrate to. Some teams run both: EmailEngine for deep email work, Unipile for the other channels."
+                            "text": "For the email part, the concepts map: accounts, messages, folders, sending, webhooks, all over REST, though endpoints and payloads differ. Calendars map too, since EmailEngine 2.93.0 serves the calendars, contacts and tasks of the same accounts. For the messaging channels (LinkedIn, WhatsApp, Instagram, Messenger), there is no EmailEngine equivalent to migrate to. Some teams run both: EmailEngine for deep email work, Unipile for the other channels."
                         }
                     },
                     {
@@ -189,7 +158,7 @@
                         "name": "Does EmailEngine support LinkedIn or WhatsApp messaging?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "No. EmailEngine is email only, deliberately, and multi-channel support is not planned. If LinkedIn or WhatsApp integration is a requirement, Unipile is the right tool for that part of your product."
+                            "text": "No. EmailEngine has no messaging channels such as LinkedIn or WhatsApp, deliberately, and multi-channel support is not planned. It covers email and the calendars, contacts and tasks of the same accounts. If LinkedIn or WhatsApp integration is a requirement, Unipile is the right tool for that part of your product."
                         }
                     },
                     {
@@ -205,7 +174,7 @@
                         "name": "How do the costs actually compare?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "As of mid-2026, Unipile starts at 49 EUR per month covering up to 10 connected accounts, then roughly 5 EUR per account per month with volume discounts, and each connected service counts separately. EmailEngine is 1,450 USD or 1,200 EUR per year, flat, for unlimited mailboxes, plus the server and Redis you run it on. The bills cross at about twenty connected accounts. Both pricing pages change; check them rather than this paragraph."
+                            "text": "As of mid-2026, Unipile starts at 49 EUR per month covering up to 10 connected accounts, then roughly 5 EUR per account per month with volume discounts, and each connected service counts separately. EmailEngine has three plans, plus the server and Redis you run it on: the Developer plan, free for development and testing; Starter, 490 USD or 450 EUR per year for up to 25 email accounts per server; and Business, 1,450 USD or 1,200 EUR per year, flat, for unlimited mailboxes. On email alone, Starter costs less than Unipile's minimum, and Business is the smaller bill from about twenty connected accounts. Both pricing pages change; check them rather than this paragraph."
                         }
                     },
                     {
@@ -213,7 +182,7 @@
                         "name": "What does a migration from Unipile involve?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Email accounts reconnect through EmailEngine's hosted authentication or the API, webhooks re-point to new payloads, and message data stays where it always was, in the mailboxes. Anything that is not email stays behind on Unipile. Plan a migration for the email portion, not a search-and-replace."
+                            "text": "Email accounts reconnect through EmailEngine's hosted authentication or the API, webhooks re-point to new payloads, and message data stays where it always was, in the mailboxes. The messaging channels stay behind on Unipile. Plan a migration for the email portion, not a search-and-replace."
                         }
                     }
                 ]
@@ -274,9 +243,10 @@
             <div class="container">
                 <h1 class="section-title">A self-hosted alternative to Unipile</h1>
                 <p class="section-subtitle">
-                    EmailEngine and Unipile overlap on exactly one thing: connecting your users' mailboxes to your product. Around that overlap they are
-                    different tools: Unipile is a managed multi-channel service, EmailEngine is email-only software you run yourself. This page maps the fork
-                    honestly, because for part of what Unipile does, EmailEngine is not a candidate at all.
+                    EmailEngine and Unipile overlap on one thing: connecting your users' mailboxes, and the calendars behind them, to your product. Around that
+                    overlap they are different tools: Unipile is a managed multi-channel service, EmailEngine is software you run yourself, with no messaging
+                    channels such as LinkedIn or WhatsApp. This page maps the fork honestly, because for part of what Unipile does, EmailEngine is not a
+                    candidate at all.
                 </p>
                 <p class="cred">
                     Built and maintained by the author of <strong>Nodemailer</strong>, the email library downloaded 16.7 million times a week. More than
@@ -291,9 +261,9 @@
                     <div class="card">
                         <h3 class="card__title">One channel or many</h3>
                         <p class="card__body">
-                            Unipile speaks email, LinkedIn, WhatsApp, Instagram, Messenger and calendar through one API. EmailEngine does email alone, and goes
-                            deeper at it: bounce classification, mail merge, server-side templates, deliverability testing. Need the other channels? That part
-                            of the decision is already made.
+                            Unipile speaks email, LinkedIn, WhatsApp, Instagram, Messenger and calendar through one API. EmailEngine has no messaging channels:
+                            it does email, plus the calendars, contacts and tasks of the same accounts, and goes deeper at email: bounce classification, mail
+                            merge, server-side templates, deliverability testing. Need LinkedIn or WhatsApp? That part of the decision is already made.
                         </p>
                     </div>
                     <div class="card">
@@ -306,9 +276,9 @@
                     <div class="card">
                         <h3 class="card__title">How the bill scales</h3>
                         <p class="card__body">
-                            Unipile bills per connected account per month, and every connected service counts as an account. EmailEngine is
-                            <span data-price="local">$1,450 or €1,200</span> a year, flat, however many mailboxes you connect. The bills cross at about twenty
-                            accounts.
+                            Unipile bills per connected account per month, and every connected service counts as an account. EmailEngine is free for
+                            development, Starter covers 25 accounts per server for less than Unipile's minimum, and Business is
+                            <span data-price="local">$1,450 or €1,200</span> a year, flat, however many mailboxes you connect.
                         </p>
                     </div>
                 </div>
@@ -335,7 +305,7 @@
                             </tr>
                             <tr>
                                 <th scope="row">Channels</th>
-                                <td>Email only</td>
+                                <td>Email, plus calendars, contacts and tasks; no messaging channels</td>
                                 <td>Email, LinkedIn, WhatsApp, Instagram, Messenger, X, calendar</td>
                             </tr>
                             <tr>
@@ -345,7 +315,10 @@
                             </tr>
                             <tr>
                                 <th scope="row">Pricing model</th>
-                                <td><span data-price="local">$1,450 / €1,200</span> a year, flat, unlimited mailboxes</td>
+                                <td>
+                                    Free Developer plan; Starter <span data-tier-price="local">$490 / €450</span> a year for 25 accounts per server; Business
+                                    <span data-price="local">$1,450 / €1,200</span> a year, unlimited
+                                </td>
                                 <td>Per connected account per month, €49/month minimum</td>
                             </tr>
                             <tr>
@@ -365,7 +338,7 @@
                             </tr>
                             <tr>
                                 <th scope="row">Calendar</th>
-                                <td>No calendar API; invites parsed out of messages</td>
+                                <td>Calendars, contacts and tasks over Graph, Google and CalDAV/CardDAV; no scheduling product</td>
                                 <td>Google and Outlook calendar sync and scheduling</td>
                             </tr>
                             <tr>
@@ -400,7 +373,7 @@
                 </p>
                 <div class="feature-grid">
                     <div class="feature">
-                        <h3 class="feature__title">Anything beyond email</h3>
+                        <h3 class="feature__title">Messaging channels</h3>
                         <p class="feature__body">
                             LinkedIn messaging including Recruiter and Sales Navigator, WhatsApp, Instagram, Messenger. If your product needs those channels,
                             Unipile does them and EmailEngine never will.
@@ -420,8 +393,11 @@
                         </p>
                     </div>
                     <div class="feature">
-                        <h3 class="feature__title">Calendar and scheduling</h3>
-                        <p class="feature__body">Google and Outlook calendar sync with scheduling built in. EmailEngine does email, and only email.</p>
+                        <h3 class="feature__title">Scheduling</h3>
+                        <p class="feature__body">
+                            Google and Outlook calendar sync with scheduling built in. EmailEngine reads and writes calendars and answers free/busy queries, but
+                            has no scheduling product of its own.
+                        </p>
                     </div>
                     <div class="feature">
                         <h3 class="feature__title">Managed EU compliance</h3>
@@ -444,7 +420,7 @@
             <div class="container">
                 <h2 class="section-title">Where EmailEngine is the stronger choice</h2>
                 <p class="section-subtitle section-subtitle--spaced">
-                    If the job is email, depth beats breadth, and self-hosting answers questions a managed service cannot.
+                    If the job is email and the calendars behind it, depth beats breadth, and self-hosting answers questions a managed service cannot.
                 </p>
                 <div class="feature-grid">
                     <div class="feature">
@@ -471,7 +447,7 @@
                     <div class="feature">
                         <h3 class="feature__title">The bill ignores your growth</h3>
                         <p class="feature__body">
-                            Per-account pricing makes your integration vendor a percentage of your revenue. EmailEngine's flat fee costs the same at fifty
+                            Per-account pricing makes your integration vendor a percentage of your revenue. EmailEngine's Business plan costs the same at fifty
                             mailboxes and at fifty thousand.
                         </p>
                     </div>
@@ -494,12 +470,14 @@
 
         <section id="pricing-math" class="section">
             <div class="container">
-                <h2 class="section-title">Unipile pricing vs a flat fee</h2>
+                <h2 class="section-title">Unipile pricing vs EmailEngine's plans</h2>
                 <p class="section-subtitle section-subtitle--spaced">
                     Both vendors publish their prices. As of mid-2026, Unipile starts at €49 a month covering up to ten connected accounts, then about €5 per
                     account per month with volume discounts as you grow, and each connected service counts separately, so one user on email plus LinkedIn is two
-                    accounts; <a href="https://www.unipile.com/pricing-api/" rel="nofollow">check the current rates</a>. EmailEngine is
-                    <a href="/#pricing"><span data-price="local">$1,450 or €1,200</span> a year</a>, flat, plus the server and Redis you run it on.
+                    accounts; <a href="https://www.unipile.com/pricing-api/" rel="nofollow">check the current rates</a>. EmailEngine's
+                    <a href="/#pricing">Starter plan</a> is <span data-tier-price="local">$490 or €450</span> a year for up to 25 email accounts per server, and
+                    Business is <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited mailboxes, plus the server and Redis you run it on.
+                    Development and testing are free on the Developer plan.
                 </p>
                 <div class="cmp">
                     <table>
@@ -512,13 +490,18 @@
                         </thead>
                         <tbody>
                             <tr>
+                                <th scope="row">10</th>
+                                <td>≈ €590</td>
+                                <td rowspan="2"><span data-tier-price="local">$490 or €450</span> on Starter</td>
+                            </tr>
+                            <tr>
                                 <th scope="row">25</th>
                                 <td>≈ €1,500</td>
-                                <td rowspan="3"><span data-price="local">$1,450 or €1,200</span> flat</td>
                             </tr>
                             <tr>
                                 <th scope="row">100</th>
                                 <td>≈ €5,400</td>
+                                <td rowspan="2"><span data-price="local">$1,450 or €1,200</span> on Business, flat</td>
                             </tr>
                             <tr>
                                 <th scope="row">1,000</th>
@@ -528,9 +511,9 @@
                     </table>
                 </div>
                 <p class="cmp__foot">
-                    The bills cross at about twenty accounts, and every account after that widens the gap. What the per-account fee buys is real: the LinkedIn
-                    and WhatsApp integrations are genuinely hard to run, and if you need them, they are worth paying for. The comparison above is only about the
-                    email column.
+                    On email alone, Starter costs less than Unipile's minimum, Business is the smaller bill from about twenty accounts, and every account after
+                    that widens the gap. What the per-account fee buys is real: the LinkedIn and WhatsApp integrations are genuinely hard to run, and if you
+                    need them, they are worth paying for. The comparison above is only about the email column.
                 </p>
             </div>
         </section>
@@ -543,15 +526,18 @@
                         <h3>Is EmailEngine a drop-in replacement for Unipile?</h3>
                         <p>
                             For the email part, the concepts map: accounts, messages, folders, sending, webhooks, all over REST, though endpoints and payloads
-                            differ. For everything else Unipile does (LinkedIn, WhatsApp, Instagram, Messenger, calendar), there is no EmailEngine equivalent to
-                            migrate to. Some teams run both: EmailEngine for deep email work, Unipile for the other channels.
+                            differ. Calendars map too, since EmailEngine 2.93.0 serves the
+                            <a href="https://learn.emailengine.app/docs/calendars-contacts">calendars, contacts and tasks</a> of the same accounts. For the
+                            messaging channels (LinkedIn, WhatsApp, Instagram, Messenger), there is no EmailEngine equivalent to migrate to. Some teams run
+                            both: EmailEngine for deep email work, Unipile for the other channels.
                         </p>
                     </div>
                     <div class="faq-item">
                         <h3>Does EmailEngine support LinkedIn or WhatsApp messaging?</h3>
                         <p>
-                            No. EmailEngine is email only, deliberately, and multi-channel support is not planned. If LinkedIn or WhatsApp integration is a
-                            requirement, Unipile is the right tool for that part of your product.
+                            No. EmailEngine has no messaging channels such as LinkedIn or WhatsApp, deliberately, and multi-channel support is not planned. It
+                            covers email and the calendars, contacts and tasks of the same accounts. If LinkedIn or WhatsApp integration is a requirement,
+                            Unipile is the right tool for that part of your product.
                         </p>
                     </div>
                     <div class="faq-item">
@@ -568,9 +554,11 @@
                         <h3>How do the costs actually compare?</h3>
                         <p>
                             As of mid-2026, Unipile starts at €49 a month covering up to 10 connected accounts, then roughly €5 per account per month with
-                            volume discounts, and each connected service counts separately. EmailEngine is <span data-price="local">$1,450 or €1,200</span> a
-                            year, flat, for unlimited mailboxes, plus the server and Redis you run it on. The bills cross at about twenty connected accounts.
-                            Both pricing pages change; check them rather than this paragraph.
+                            volume discounts, and each connected service counts separately. EmailEngine has three plans, plus the server and Redis you run it
+                            on: the Developer plan, free for development and testing; Starter, <span data-tier-price="local">$490 or €450</span> a year for up
+                            to 25 email accounts per server; and Business, <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited
+                            mailboxes. On email alone, Starter costs less than Unipile's minimum, and Business is the smaller bill from about twenty connected
+                            accounts. Both pricing pages change; check them rather than this paragraph.
                         </p>
                     </div>
                     <div class="faq-item">
@@ -578,8 +566,8 @@
                         <p>
                             Email accounts reconnect through EmailEngine's
                             <a href="https://learn.emailengine.app/docs/accounts/hosted-authentication">hosted authentication</a> or the API, webhooks re-point
-                            to new payloads, and message data stays where it always was, in the mailboxes. Anything that is not email stays behind on Unipile.
-                            Plan a migration for the email portion, not a search-and-replace.
+                            to new payloads, and message data stays where it always was, in the mailboxes. The messaging channels stay behind on Unipile. Plan a
+                            migration for the email portion, not a search-and-replace.
                         </p>
                     </div>
                 </div>
@@ -592,7 +580,7 @@
                     <h2 class="section-title">Try the email column for yourself</h2>
                     <p class="section-subtitle">
                         Download EmailEngine, start a 14-day trial from your own dashboard, and connect a real mailbox. No sign-up, no credit card, no sales
-                        call.
+                        call. When the trial ends, the free Developer plan keeps a development server running.
                     </p>
                 </div>
                 <div class="btn-row">

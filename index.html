@@ -7,7 +7,7 @@
         <title>EmailEngine: Self-Hosted Email API for IMAP, Gmail and Microsoft 365</title>
         <meta
             name="description"
-            content="Read, send and sync Gmail, Outlook and IMAP email through one self-hosted REST API. Unlimited mailboxes, flat yearly or monthly pricing. Try EmailEngine free for 14 days."
+            content="Read, send and sync Gmail, Outlook and IMAP email, calendars and contacts through one self-hosted REST API. Free Developer plan, production plans from $49 a month, unlimited mailboxes on Business."
         />
         <meta name="robots" content="max-image-preview:large" />
 
@@ -22,7 +22,7 @@
         <meta property="og:title" content="EmailEngine: Self-Hosted Email API for IMAP, Gmail and Microsoft 365" />
         <meta
             property="og:description"
-            content="Read, send and sync Gmail, Outlook and IMAP email with one self-hosted REST API. Unlimited mailboxes, flat yearly or monthly pricing, free 14-day trial."
+            content="Read, send and sync Gmail, Outlook and IMAP email, calendars and contacts with one self-hosted REST API. Free Developer plan, production plans from $49 a month, unlimited mailboxes on Business."
         />
         <meta property="og:image" content="https://emailengine.app/images/og-cover.png" />
         <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
         <meta name="twitter:title" content="EmailEngine: Self-Hosted Email API for IMAP, Gmail and Microsoft 365" />
         <meta
             name="twitter:description"
-            content="Read, send and sync Gmail, Outlook and IMAP email with one self-hosted REST API. Unlimited mailboxes, flat yearly or monthly pricing, free 14-day trial."
+            content="Read, send and sync Gmail, Outlook and IMAP email, calendars and contacts with one self-hosted REST API. Free Developer plan, production plans from $49 a month, unlimited mailboxes on Business."
         />
         <meta name="twitter:image" content="https://emailengine.app/images/og-cover.png" />
 
@@ -60,52 +60,21 @@
                     return true;
                 };
                 var tiers = function (data, currency) {
-                    var tpl = document.getElementById('price-tiers');
-                    var box = tpl && tpl.content && tpl.parentNode;
-                    var grid = box && box.querySelector('.pricing');
-                    var lead = box && box.querySelector('.section-subtitle');
-                    if (!grid || !lead) {
-                        return;
-                    }
-                    var old = box.querySelectorAll('[data-tier]');
-                    for (var i = 0; i < old.length; i++) {
-                        old[i].parentNode.removeChild(old[i]);
-                    }
                     var t = data.tiers && typeof data.tiers === 'object' ? data.tiers : {};
-                    var dev = t.developer && typeof t.developer === 'object' ? t.developer : null;
-                    var st = t.starter && typeof t.starter === 'object' && t.starter.formatted ? t.starter : null;
-                    if (st && (typeof st.formatted.usd !== 'string' || typeof st.formatted.eur !== 'string')) {
-                        st = null;
-                    }
-                    document.documentElement.classList.toggle('price-tiers', !!(dev || st));
-                    document.documentElement.classList.toggle('price-tiers-full', !!(dev && st));
-                    lead.hidden = !!st;
-                    if (!dev && !st) {
-                        return;
-                    }
-                    var copy = function (name, tier) {
-                        var el = tpl.content.querySelector('[data-tier="' + name + '"]').cloneNode(true);
-                        var n = el.querySelector('[data-tier-accounts]');
-                        if (n && tier && typeof tier.accounts === 'number' && tier.accounts > 0 && tier.accounts % 1 === 0) {
-                            n.textContent = String(tier.accounts);
+                    var names = ['developer', 'starter'];
+                    for (var i = 0; i < names.length; i++) {
+                        var tier = t[names[i]];
+                        if (!tier || typeof tier.accounts !== 'number' || tier.accounts <= 0 || tier.accounts % 1 !== 0) {
+                            continue;
                         }
-                        return el;
-                    };
-                    var business = grid.querySelector('.price-card');
-                    business.insertBefore(copy('business'), business.firstChild);
-                    if (dev) {
-                        grid.insertBefore(copy('developer', dev), business);
-                    }
-                    if (st) {
-                        var card = copy('starter', st);
-                        fill('data-tier-price', st.formatted, currency, card);
-                        if (!fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency, card)) {
-                            var line = card.querySelector('.price-card__monthly');
-                            line.parentNode.removeChild(line);
+                        var spans = document.querySelectorAll('[data-tier-accounts="' + names[i] + '"]');
+                        for (var j = 0; j < spans.length; j++) {
+                            spans[j].textContent = String(tier.accounts);
                         }
-                        grid.insertBefore(card, business);
-                        lead.parentNode.insertBefore(copy('subtitle'), lead.nextSibling);
                     }
+                    var st = t.starter && typeof t.starter === 'object' ? t.starter : {};
+                    fill('data-tier-price', st.formatted, currency);
+                    fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency);
                 };
                 var applyPrices = function (data) {
                     var currency = data.currency === 'eur' ? 'eur' : 'usd';
@@ -191,7 +160,7 @@
                 "applicationCategory": "DeveloperApplication",
                 "applicationSubCategory": "Email API",
                 "operatingSystem": "Linux, macOS, Windows, Docker",
-                "description": "Self-hosted email integration software providing a unified REST API over IMAP, SMTP, Gmail API and Microsoft Graph.",
+                "description": "Self-hosted email integration software providing a unified REST API over IMAP, SMTP, Gmail API and Microsoft Graph, plus the calendars, contacts and tasks of the same accounts through Microsoft Graph, Google APIs and CalDAV/CardDAV.",
                 "url": "https://emailengine.app/",
                 "license": "https://emailengine.dev/license.html",
                 "downloadUrl": "https://emailengine.app/#downloads",
@@ -205,11 +174,51 @@
                 "offers": [
                     {
                         "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "USD",
+                        "url": "https://postalsys.com/developer",
+                        "availability": "https://schema.org/InStock",
+                        "description": "Developer plan, free, for a team's development and testing, not for production use. 5 email accounts per server, one licence key tied to one server, one team member, requires EmailEngine 2.96.0 or newer."
+                    },
+                    {
+                        "@type": "Offer",
+                        "price": "490",
+                        "priceCurrency": "USD",
+                        "url": "https://postalsys.com/plans",
+                        "availability": "https://schema.org/InStock",
+                        "description": "Starter plan, yearly subscription, for smaller production deployments. 25 email accounts per server, up to 6 licence keys each tied to one server, 3 team members, requires EmailEngine 2.96.0 or newer."
+                    },
+                    {
+                        "@type": "Offer",
+                        "price": "450",
+                        "priceCurrency": "EUR",
+                        "url": "https://postalsys.com/plans",
+                        "availability": "https://schema.org/InStock",
+                        "description": "Starter plan, yearly subscription, for smaller production deployments. 25 email accounts per server, up to 6 licence keys each tied to one server, 3 team members, requires EmailEngine 2.96.0 or newer."
+                    },
+                    {
+                        "@type": "Offer",
+                        "price": "49",
+                        "priceCurrency": "USD",
+                        "url": "https://postalsys.com/plans",
+                        "availability": "https://schema.org/InStock",
+                        "description": "Starter plan, monthly subscription, for smaller production deployments. 25 email accounts per server, up to 6 licence keys each tied to one server, 3 team members, requires EmailEngine 2.96.0 or newer."
+                    },
+                    {
+                        "@type": "Offer",
+                        "price": "45",
+                        "priceCurrency": "EUR",
+                        "url": "https://postalsys.com/plans",
+                        "availability": "https://schema.org/InStock",
+                        "description": "Starter plan, monthly subscription, for smaller production deployments. 25 email accounts per server, up to 6 licence keys each tied to one server, 3 team members, requires EmailEngine 2.96.0 or newer."
+                    },
+                    {
+                        "@type": "Offer",
                         "price": "1450",
                         "priceCurrency": "USD",
                         "url": "https://postalsys.com/plans",
                         "availability": "https://schema.org/InStock",
-                        "description": "Yearly subscription. Unlimited instances, unlimited connected mailboxes."
+                        "description": "Business plan, yearly subscription. Unlimited instances, unlimited connected mailboxes, 14 team members."
                     },
                     {
                         "@type": "Offer",
@@ -217,7 +226,7 @@
                         "priceCurrency": "EUR",
                         "url": "https://postalsys.com/plans",
                         "availability": "https://schema.org/InStock",
-                        "description": "Yearly subscription. Unlimited instances, unlimited connected mailboxes."
+                        "description": "Business plan, yearly subscription. Unlimited instances, unlimited connected mailboxes, 14 team members."
                     },
                     {
                         "@type": "Offer",
@@ -225,7 +234,7 @@
                         "priceCurrency": "USD",
                         "url": "https://postalsys.com/plans",
                         "availability": "https://schema.org/InStock",
-                        "description": "Monthly subscription, requires EmailEngine 2.88.0 or newer. Unlimited instances, unlimited connected mailboxes."
+                        "description": "Business plan, monthly subscription, requires EmailEngine 2.88.0 or newer. Unlimited instances, unlimited connected mailboxes, 14 team members."
                     },
                     {
                         "@type": "Offer",
@@ -233,7 +242,7 @@
                         "priceCurrency": "EUR",
                         "url": "https://postalsys.com/plans",
                         "availability": "https://schema.org/InStock",
-                        "description": "Monthly subscription, requires EmailEngine 2.88.0 or newer. Unlimited instances, unlimited connected mailboxes."
+                        "description": "Business plan, monthly subscription, requires EmailEngine 2.88.0 or newer. Unlimited instances, unlimited connected mailboxes, 14 team members."
                     }
                 ],
                 "sameAs": ["https://github.com/postalsys/emailengine"]
@@ -266,7 +275,7 @@
                         "name": "What does EmailEngine actually do?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "It keeps an open connection to every email account you register and exposes them all through one unified email API. You call REST endpoints with JSON; EmailEngine translates that into IMAP, SMTP, Gmail API or Microsoft Graph calls, and sends you webhooks when anything changes."
+                            "text": "It keeps an open connection to every email account you register and exposes them all through one unified email API. You call REST endpoints with JSON; EmailEngine translates that into IMAP, SMTP, Gmail API or Microsoft Graph calls, and sends you webhooks when anything changes. Since version 2.93.0 it does the same for the calendars, contacts and tasks of those accounts."
                         }
                     },
                     {
@@ -306,7 +315,15 @@
                         "name": "How much does EmailEngine cost?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "$1,450 or €1,200 per year, or $199 or €169 per month. One subscription covers unlimited instances, unlimited connected mailboxes and unlimited API calls, including your development and staging environments. There is no per-mailbox or per-message metering."
+                            "text": "The Developer plan is free, for your team's development and testing. Starter is $490 or €450 per year, or $49 or €45 per month, for up to 25 email accounts per server. Business is $1,450 or €1,200 per year, or $199 or €169 per month, and covers unlimited servers and unlimited connected mailboxes, development and staging included. Prices exclude VAT. There is no per-message metering, and over a plan's account cap the oldest accounts keep syncing while the rest are held, never deleted."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is there a free plan?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes, the Developer plan, for a team's development and testing and not for production use. It covers 5 email accounts on one server, with one licence key and one team member, and answers come from the EmailEngine AI assistant. Developer plan keys always send scrubbed error reports and usage statistics to Postal Systems, and need EmailEngine 2.96.0 or newer. Get one at postalsys.com/developer, or from the Get a free developer license button in your instance's dashboard."
                         }
                     },
                     {
@@ -314,7 +331,7 @@
                         "name": "Can I build EmailEngine into a product I sell?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Yes, with an active subscription, as long as you keep direct management of the EmailEngine instances. Your customers use your product as end users and never need a licence of their own, so a CRM serving a thousand companies still runs on one subscription. What they cannot do is run their own instances or build their own services on top of EmailEngine."
+                            "text": "Yes, with an active paid subscription, as long as you keep direct management of the EmailEngine instances. Your customers use your product as end users and never need a licence of their own, so a CRM serving a thousand companies still runs on one subscription. What they cannot do is run their own instances or build their own services on top of EmailEngine."
                         }
                     },
                     {
@@ -338,7 +355,7 @@
                         "name": "Which protocols are supported?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "IMAP and SMTP for any provider, plus native Gmail API and Microsoft Graph integrations. POP3, ActiveSync and Exchange Web Services are not supported."
+                            "text": "IMAP and SMTP for any provider, plus native Gmail API and Microsoft Graph integrations. Calendars, contacts and tasks go through Microsoft Graph, Google's APIs, or CalDAV and CardDAV for other IMAP accounts. POP3, ActiveSync and Exchange Web Services are not supported."
                         }
                     },
                     {
@@ -354,7 +371,7 @@
                         "name": "Is there a trial?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Yes. 14 days, full functionality, started from the dashboard of your own instance. No sign-up, no credit card. When it expires EmailEngine stops processing accounts, but your data stays where it is and activating a licence picks up where you left off."
+                            "text": "Yes. 14 days, full functionality, started from the dashboard of your own instance. No sign-up, no credit card. When it expires EmailEngine stops processing accounts, but your data stays where it is and activating a licence picks up where you left off. For development that runs longer, the free Developer plan has no time limit."
                         }
                     },
                     {
@@ -362,7 +379,7 @@
                         "name": "Is EmailEngine open source?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "It is source available. You can read, audit and build the code, but running it beyond the trial requires a subscription. The licence spells out what is and isn't permitted."
+                            "text": "It is source available. You can read, audit and build the code, but running it beyond the trial needs a licence key: the free Developer plan for development and testing, or a paid plan for production. The licence spells out what is and isn't permitted."
                         }
                     }
                 ]
@@ -427,8 +444,8 @@
                             <p class="hero-eyebrow">Email integration for SaaS, CRMs and AI agents</p>
                             <h1 class="hero-title">The self-hosted email API for Gmail, Microsoft&nbsp;365 and IMAP</h1>
                             <p class="hero-subtitle">
-                                Read, send and sync your users' Gmail, Microsoft 365 and IMAP email through one REST API. Run EmailEngine on your own
-                                infrastructure, with unlimited mailboxes for one flat annual fee.
+                                Read, send and sync your users' Gmail, Microsoft 365 and IMAP email, and their calendars and contacts, through one REST API. Run
+                                EmailEngine on your own infrastructure, free while your team builds.
                             </p>
                             <div class="hero-actions">
                                 <a class="btn btn--primary btn--large plausible-event-name=Trial+Intent plausible-event-location=Hero" href="#quickstart"
@@ -443,10 +460,9 @@
                             <p class="hero-note">Free for 14 days. No sign-up or credit card. Activate the trial on your own server.</p>
                             <p class="hero-price">
                                 <a class="plausible-event-name=Pricing+Intent plausible-event-location=Hero" href="#pricing"
-                                    ><span data-price="local">$1,450 or €1,200</span> per year or <span data-price-monthly="local">$199 or €169</span> per
-                                    month</a
+                                    >Free Developer plan, production from <span data-tier-price-monthly="local">$49 or €45</span> a month</a
                                 >
-                                · Unlimited mailboxes. Prices exclude VAT.
+                                · Unlimited mailboxes on Business. Prices exclude VAT.
                             </p>
                             <p class="hero-trust">Six years in production at <strong>200+ companies</strong> across <strong>38 countries</strong>.</p>
                         </div>
@@ -570,88 +586,30 @@
             <section id="pricing" class="section">
                 <div class="container">
                     <h2 class="section-title">Pricing</h2>
-                    <p class="section-subtitle">
-                        One subscription, billed yearly or monthly, covers your company, your instances and unlimited connected mailboxes.
+                    <p class="section-subtitle pricing__lead">
+                        Free while your team builds. In production, choose by how many email accounts each server connects.
                     </p>
                     <div class="pricing">
-                        <div class="price-card price-card--accent">
-                            <p class="price-card__amount">
-                                <span class="price-card__figure"><span data-price="usd">$1,450</span><span data-price="eur">€1,200</span></span>
-                                <span class="price-card__period">/ year</span>
-                            </p>
-                            <p class="price-card__monthly">
-                                or <span data-price-monthly="usd">$199</span><span data-price-monthly="eur">€169</span> / month
-                                <span class="price-card__monthly-note">(EmailEngine 2.88.0 or newer)</span>
-                            </p>
-                            <p class="price-card__note">Billed yearly or monthly. Prices exclude VAT where applicable.</p>
-                            <ul class="price-list">
-                                <li>Unlimited connected mailboxes</li>
-                                <li>Unlimited instances for production, staging and development</li>
-                                <li>Unlimited API calls and webhooks</li>
-                                <li>As many licence keys as you need</li>
-                                <li>All updates while your subscription is active</li>
-                                <li>Support directly from the developer who wrote the code</li>
-                                <li>Serve your customers from instances you manage, they never need a licence of their own</li>
-                            </ul>
-                            <div class="btn-row">
-                                <a
-                                    class="btn btn--primary btn--large plausible-event-name=Get+Licence"
-                                    href="https://postalsys.com/plans"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    >Get a licence key</a
-                                >
-                                <a class="btn btn--large" href="#downloads">Download and try it first</a>
-                            </div>
-                        </div>
-                        <div class="price-card price-card--enterprise">
-                            <h3 class="price-card__title">Enterprise</h3>
-                            <p class="price-card__note">
-                                The same software on different payment terms. For procurement rules the standard plans don't fit, and for deployments where an
-                                expiring licence would be an operational risk.
-                            </p>
-                            <ul class="price-list">
-                                <li>A perpetual licence, paid once, instead of a subscription</li>
-                                <li>Verified offline: no licence checks, nothing phones home</li>
-                                <li>Payment by invoice or wire transfer</li>
-                                <li>Net terms rather than payment up front</li>
-                                <li>Custom contract and licence terms</li>
-                            </ul>
-                            <p class="price-card__note">
-                                Same features and support. A perpetual licence removes the risk of an expired renewal interrupting instances you manage on
-                                customer hardware.
-                            </p>
-                            <div class="btn-row">
-                                <a
-                                    class="btn btn--large plausible-event-name=Enterprise+Contact"
-                                    href="mailto:info@emailengine.app?subject=Enterprise%20licensing"
-                                    >Contact us</a
-                                >
-                            </div>
-                        </div>
-                    </div>
-                    <template id="price-tiers">
-                        <p class="section-subtitle" data-tier="subtitle">Billed yearly or monthly. Choose by how many email accounts each server connects.</p>
-                        <div class="price-card__head" data-tier="business">
-                            <h3 class="price-card__title">Business</h3>
-                            <p class="price-card__tagline">For production at any scale</p>
-                        </div>
-                        <div class="price-card" data-tier="developer">
+                        <div class="price-card">
                             <div class="price-card__head">
                                 <h3 class="price-card__title">Developer plan</h3>
                                 <p class="price-card__tagline">For your team's development and testing</p>
                             </div>
                             <p class="price-card__amount"><span class="price-card__figure">Free</span></p>
-                            <p class="price-card__monthly">with no time limit</p>
+                            <p class="price-card__monthly">No time limit</p>
                             <p class="price-card__note">Not for production use.</p>
                             <ul class="price-list">
                                 <li>
-                                    <span>Up to <span data-tier-accounts>5</span> email accounts per server</span>
+                                    <span><span data-tier-accounts="developer">5</span> email accounts per server</span>
                                 </li>
-                                <li>One server per licence key</li>
-                                <li>Support through the AI chat</li>
+                                <li>1 licence key, tied to one server</li>
+                                <li>1 team member</li>
+                                <li>Answers from the EmailEngine AI assistant</li>
+                                <li>Requires EmailEngine 2.96.0 or newer</li>
                             </ul>
-                            <p class="price-card__fine">Error reports and usage statistics are sent to Postal Systems.</p>
+                            <p class="price-card__fine">
+                                Developer plan keys always send scrubbed error reports and usage statistics to Postal Systems, and run one worker of each kind.
+                            </p>
                             <div class="btn-row">
                                 <a
                                     class="btn btn--large plausible-event-name=Developer+Plan"
@@ -662,26 +620,30 @@
                                 >
                             </div>
                         </div>
-                        <div class="price-card" data-tier="starter">
+                        <div class="price-card">
                             <div class="price-card__head">
                                 <h3 class="price-card__title">Starter</h3>
-                                <p class="price-card__tagline">For production with a few accounts</p>
+                                <p class="price-card__tagline">For smaller production deployments</p>
                             </div>
                             <p class="price-card__amount">
-                                <span class="price-card__figure" data-tier-price="local"></span>
+                                <span class="price-card__figure"><span data-tier-price="usd">$490</span><span data-tier-price="eur">€450</span></span>
                                 <span class="price-card__period">/ year</span>
                             </p>
-                            <p class="price-card__monthly">or <span data-tier-price-monthly="local"></span> / month</p>
-                            <p class="price-card__note">Billed yearly or monthly. Prices exclude VAT where applicable.</p>
+                            <p class="price-card__monthly">
+                                or <span data-tier-price-monthly="usd">$49</span><span data-tier-price-monthly="eur">€45</span> / month
+                            </p>
+                            <p class="price-card__note">Prices exclude VAT.</p>
                             <ul class="price-list">
                                 <li>
-                                    <span>Up to <span data-tier-accounts>25</span> email accounts per server</span>
+                                    <span><span data-tier-accounts="starter">25</span> email accounts per server</span>
                                 </li>
-                                <li>Up to 6 servers, one per licence key</li>
-                                <li>All updates while your subscription is active</li>
+                                <li>Up to 6 licence keys, each tied to one server</li>
+                                <li>3 team members</li>
                                 <li>Email support</li>
+                                <li>All updates while your subscription is active</li>
+                                <li>Requires EmailEngine 2.96.0 or newer</li>
                             </ul>
-                            <p class="price-card__fine">Usage statistics are sent to Postal Systems.</p>
+                            <p class="price-card__fine">Starter keys always send usage statistics to Postal Systems.</p>
                             <div class="btn-row">
                                 <a
                                     class="btn btn--large plausible-event-name=Get+Licence plausible-event-tier=Starter"
@@ -692,7 +654,69 @@
                                 >
                             </div>
                         </div>
-                    </template>
+                        <div class="price-card price-card--accent">
+                            <div class="price-card__head">
+                                <h3 class="price-card__title">Business</h3>
+                                <p class="price-card__tagline">For production at any scale</p>
+                            </div>
+                            <p class="price-card__amount">
+                                <span class="price-card__figure"><span data-price="usd">$1,450</span><span data-price="eur">€1,200</span></span>
+                                <span class="price-card__period">/ year</span>
+                            </p>
+                            <p class="price-card__monthly">
+                                or <span data-price-monthly="usd">$199</span><span data-price-monthly="eur">€169</span> / month
+                                <span class="price-card__monthly-note">(EmailEngine 2.88.0 or newer)</span>
+                            </p>
+                            <p class="price-card__note">Prices exclude VAT.</p>
+                            <ul class="price-list">
+                                <li>Unlimited email accounts</li>
+                                <li>Unlimited servers and licence keys, for production, staging and development</li>
+                                <li>14 team members</li>
+                                <li>Support directly from the developer who wrote the code</li>
+                                <li>All updates while your subscription is active</li>
+                                <li>Serve your customers from instances you manage, they never need a licence of their own</li>
+                            </ul>
+                            <div class="btn-row">
+                                <a
+                                    class="btn btn--primary btn--large plausible-event-name=Get+Licence"
+                                    href="https://postalsys.com/plans"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >Get a licence key</a
+                                >
+                            </div>
+                        </div>
+                        <div class="price-card price-card--enterprise">
+                            <h3 class="price-card__title">Enterprise</h3>
+                            <p class="price-card__note">
+                                The Business plan on different payment terms. For procurement rules the standard plans don't fit, and for deployments where an
+                                expiring licence would be an operational risk.
+                            </p>
+                            <ul class="price-list">
+                                <li>A perpetual licence, paid once, instead of a subscription</li>
+                                <li>Verified offline: no licence checks, nothing phones home</li>
+                                <li>Payment by invoice or wire transfer</li>
+                                <li>Net terms rather than payment up front</li>
+                                <li>Custom contract and licence terms</li>
+                            </ul>
+                            <p class="price-card__note">
+                                Same features and support as Business. A perpetual licence removes the risk of an expired renewal interrupting instances you
+                                manage on customer hardware.
+                            </p>
+                            <div class="btn-row">
+                                <a
+                                    class="btn btn--large plausible-event-name=Enterprise+Contact"
+                                    href="mailto:info@emailengine.app?subject=Enterprise%20licensing"
+                                    >Contact us</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <p class="cmp__foot pricing__foot">
+                        Over a plan's account cap, the oldest accounts keep syncing and the rest are held. Nothing is deleted. Paid plans are billed yearly or
+                        monthly. Want to see everything first? <a href="#downloads">Download EmailEngine</a> and start a trial from its dashboard, free for 14
+                        days, no sign-up.
+                    </p>
                 </div>
             </section>
 
@@ -716,7 +740,7 @@ docker compose up -d</code></pre>
                             <h3>Activate the trial</h3>
                             <p>
                                 Open your instance's own dashboard, click <em>Start a 14-day trial</em>, generate an access token. No account to create, no
-                                email to hand over.
+                                email to hand over. Building for longer? <em>Get a free developer license</em> in the same dashboard.
                             </p>
                             <pre><code>open http://127.0.0.1:3000</code></pre>
                         </li>
@@ -736,7 +760,8 @@ docker compose up -d</code></pre>
                     <div class="cta-titles">
                         <h2 class="section-title">Download EmailEngine</h2>
                         <p class="section-subtitle">
-                            Every install can activate its own 14-day trial from the dashboard. Full functionality, no sign-up, no credit card.
+                            Every install can activate its own 14-day trial from the dashboard. Full functionality, no sign-up, no credit card. After that, the
+                            free Developer plan keeps a development server running.
                         </p>
                     </div>
                     <div class="btn-row">
@@ -784,6 +809,7 @@ docker compose up -d</code></pre>
                                 <li class="checklist__item">Gmail and Google Workspace</li>
                                 <li class="checklist__item">Microsoft 365 and Outlook.com</li>
                                 <li class="checklist__item">Any IMAP server</li>
+                                <li class="checklist__item">Their calendars, contacts and tasks too</li>
                             </ul>
                         </div>
                     </div>
@@ -910,7 +936,9 @@ docker compose up -d</code></pre>
                         </div>
                         <div class="feature">
                             <h3 class="feature__title">Attachments and calendar invites</h3>
-                            <p class="feature__body">Download attachments, inline images as data URIs, and parse ICS invites out of incoming messages.</p>
+                            <p class="feature__body">
+                                Download attachments and inline images as data URIs, read the meeting invitations in incoming messages and answer them.
+                            </p>
                         </div>
                     </div>
                     <p class="cmp__foot"><a href="https://learn.emailengine.app/docs/webhooks/overview">Explore email webhooks and delivery options</a></p>
@@ -986,6 +1014,37 @@ docker compose up -d</code></pre>
                         </div>
                     </div>
                     <p class="cmp__foot"><a href="https://learn.emailengine.app/docs/sending/basic-sending">Explore sending, replies and templates</a></p>
+                </div>
+            </section>
+
+            <section id="calendars" class="section section--tight">
+                <div class="container">
+                    <h2 class="section-title">Calendars, contacts and tasks from the same accounts</h2>
+                    <p class="section-subtitle section-subtitle--spaced">
+                        The account that serves mail serves these too, with the same account ID, token and webhooks. Microsoft 365 and Google accounts use their
+                        own APIs, other IMAP accounts CalDAV and CardDAV. Content is read live from the provider, never copied into EmailEngine.
+                    </p>
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h3 class="feature__title">Calendars and events</h3>
+                            <p class="feature__body">
+                                List, create and change events, recurring series included, answer invitations, check free/busy and import or export iCalendar.
+                            </p>
+                        </div>
+                        <div class="feature">
+                            <h3 class="feature__title">Contacts</h3>
+                            <p class="feature__body">Address books and contacts with search, vCard and photos, from Outlook, Google Contacts or CardDAV.</p>
+                        </div>
+                        <div class="feature">
+                            <h3 class="feature__title">Tasks and change webhooks</h3>
+                            <p class="feature__body">
+                                Microsoft To Do, Google Tasks and CalDAV task lists, and a webhook whenever an event, contact or task changes.
+                            </p>
+                        </div>
+                    </div>
+                    <p class="cmp__foot">
+                        <a href="https://learn.emailengine.app/docs/calendars-contacts">Read the calendars, contacts and tasks documentation</a>
+                    </p>
                 </div>
             </section>
 
@@ -1202,6 +1261,10 @@ docker compose up -d</code></pre>
                         The parts that do not need a section of their own, and usually turn out to be the reason a build-it-yourself estimate was wrong.
                     </p>
                     <ul class="spec-list">
+                        <li>
+                            <strong>Calendars, contacts and tasks</strong> of the same accounts through the same API: Microsoft Graph, Google and
+                            CalDAV/CardDAV, with free/busy, RSVP and change webhooks.
+                        </li>
                         <li><strong>Autodiscovery</strong> resolves IMAP and SMTP settings from an email address, so users only type their credentials.</li>
                         <li>
                             <strong>Send-only accounts</strong> register Gmail or Outlook for sending alone, with no mailbox syncing and no IMAP connection.
@@ -1261,7 +1324,7 @@ docker compose up -d</code></pre>
                                 </tr>
                                 <tr>
                                     <th scope="row">Pricing model</th>
-                                    <td>Flat yearly or monthly fee, unlimited mailboxes</td>
+                                    <td>Free for development, then a flat fee by accounts per server, unlimited on Business</td>
                                     <td>Typically per connected mailbox</td>
                                 </tr>
                                 <tr>
@@ -1386,7 +1449,7 @@ docker compose up -d</code></pre>
                             <p>
                                 It keeps an open connection to every email account you register and exposes them all through one unified email API. You call
                                 REST endpoints with JSON; EmailEngine translates that into IMAP, SMTP, Gmail API or Microsoft Graph calls, and sends you
-                                webhooks when anything changes.
+                                webhooks when anything changes. Since version 2.93.0 it does the same for the calendars, contacts and tasks of those accounts.
                             </p>
                         </details>
                         <details class="faq-item">
@@ -1425,16 +1488,29 @@ docker compose up -d</code></pre>
                         <details class="faq-item">
                             <summary><h3>How much does EmailEngine cost?</h3></summary>
                             <p>
-                                <span data-price="local">$1,450 or €1,200</span> per year, or <span data-price-monthly="local">$199 or €169</span> per month.
-                                One subscription covers unlimited instances, unlimited connected mailboxes and unlimited API calls, including your development
-                                and staging environments. There is no per-mailbox or per-message metering.
+                                The Developer plan is free, for your team's development and testing. Starter is
+                                <span data-tier-price="local">$490 or €450</span> per year, or <span data-tier-price-monthly="local">$49 or €45</span> per
+                                month, for up to 25 email accounts per server. Business is <span data-price="local">$1,450 or €1,200</span> per year, or
+                                <span data-price-monthly="local">$199 or €169</span> per month, and covers unlimited servers and unlimited connected mailboxes,
+                                development and staging included. Prices exclude VAT. There is no per-message metering, and over a plan's account cap the oldest
+                                accounts keep syncing while the rest are held, never deleted.
+                            </p>
+                        </details>
+                        <details class="faq-item">
+                            <summary><h3>Is there a free plan?</h3></summary>
+                            <p>
+                                Yes, the Developer plan, for a team's development and testing and not for production use. It covers 5 email accounts on one
+                                server, with one licence key and one team member, and answers come from the EmailEngine AI assistant. Developer plan keys always
+                                send scrubbed error reports and usage statistics to Postal Systems, and need EmailEngine 2.96.0 or newer. Get one at
+                                <a href="https://postalsys.com/developer">postalsys.com/developer</a>, or from the <em>Get a free developer license</em> button
+                                in your instance's dashboard.
                             </p>
                         </details>
                         <details class="faq-item">
                             <summary><h3>Can I build EmailEngine into a product I sell?</h3></summary>
                             <p>
-                                Yes, with an active subscription, as long as you keep direct management of the EmailEngine instances. Your customers use your
-                                product as end users and never need a licence of their own, so a CRM serving a thousand companies still runs on one
+                                Yes, with an active paid subscription, as long as you keep direct management of the EmailEngine instances. Your customers use
+                                your product as end users and never need a licence of their own, so a CRM serving a thousand companies still runs on one
                                 subscription. What they cannot do is run their own instances or build their own services on top of EmailEngine.
                             </p>
                         </details>
@@ -1458,7 +1534,9 @@ docker compose up -d</code></pre>
                             <summary><h3>Which protocols are supported?</h3></summary>
                             <p>
                                 <a href="https://learn.emailengine.app/docs/accounts">IMAP and SMTP</a> for any provider, plus native Gmail API and Microsoft
-                                Graph integrations. POP3, ActiveSync and Exchange Web Services are not supported.
+                                Graph integrations. <a href="https://learn.emailengine.app/docs/calendars-contacts">Calendars, contacts and tasks</a> go through
+                                Microsoft Graph, Google's APIs, or CalDAV and CardDAV for other IMAP accounts. POP3, ActiveSync and Exchange Web Services are
+                                not supported.
                             </p>
                         </details>
                         <details class="faq-item">
@@ -1477,13 +1555,15 @@ docker compose up -d</code></pre>
                             <summary><h3>Is there a trial?</h3></summary>
                             <p>
                                 Yes. 14 days, full functionality, started from the dashboard of your own instance. No sign-up, no credit card. When it expires
-                                EmailEngine stops processing accounts, but your data stays where it is and activating a licence picks up where you left off.
+                                EmailEngine stops processing accounts, but your data stays where it is and activating a licence picks up where you left off. For
+                                development that runs longer, the free Developer plan has no time limit.
                             </p>
                         </details>
                         <details class="faq-item">
                             <summary><h3>Is EmailEngine open source?</h3></summary>
                             <p>
-                                It is source available. You can read, audit and build the code, but running it beyond the trial requires a subscription. The
+                                It is source available. You can read, audit and build the code, but running it beyond the trial needs a licence key: the free
+                                Developer plan for development and testing, or a paid plan for production. The
                                 <a href="https://emailengine.dev/license.html">licence</a> spells out what is and isn't permitted.
                             </p>
                         </details>

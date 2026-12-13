@@ -1512,10 +1512,12 @@ span:not(.address__ids) + .address__ids {
 /* Pricing                                                             */
 /* ------------------------------------------------------------------ */
 
+/* Developer plan, Starter and Business side by side, Enterprise as a
+   full-width row below them. */
 .pricing {
     display: grid;
     gap: 22px;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     margin-top: 40px;
 }
 
@@ -1524,12 +1526,36 @@ span:not(.address__ids) + .address__ids {
     border: 1px solid var(--color-rule);
     border-radius: 10px;
     box-sizing: border-box;
-    padding: 2.2em 2em;
+    display: flex;
+    flex-direction: column;
+    padding: 2em 1.7em;
 }
 
 .price-card--accent {
     border-color: var(--color-accent);
     box-shadow: 0 6px 24px rgba(64, 126, 201, 0.12);
+}
+
+.price-card > .btn-row {
+    margin-top: auto;
+}
+
+.price-card > .btn-row .btn {
+    flex: 1 1 100%;
+}
+
+.price-card__head {
+    margin: 0 0 14px;
+}
+
+.price-card__head .price-card__title {
+    margin-bottom: 2px;
+}
+
+.price-card__tagline {
+    color: var(--color-muted);
+    font-size: 1.1em;
+    margin: 0;
 }
 
 .price-card__amount {
@@ -1542,7 +1568,7 @@ span:not(.address__ids) + .address__ids {
 }
 
 .price-card__figure {
-    font-size: 3em;
+    font-size: 2.6em;
     font-weight: 600;
     line-height: 1;
 }
@@ -1553,21 +1579,25 @@ span:not(.address__ids) + .address__ids {
     font-size: 1.15em;
 }
 
-/* Currency emphasis. The price-card figure carries both currencies; only the
+/* Currency emphasis. The price-card figures carry both currencies; only the
    one for the visitor's region shows. Default is USD, and html.currency-eur
    (set by the head script from postalsys.com/region.js) switches to EUR.
    Hide-only rules, so without JS the authored USD figure stands. Scoped to the
-   card on purpose: every price outside it is a single data-price='local' span
-   that the script resolves to one currency, and hiding one would blank it. */
+   card on purpose: every price outside it is a single 'local' span that the
+   script resolves to one currency, and hiding one would blank it. */
 html:not(.currency-eur) .price-card__figure [data-price='eur'],
-.currency-eur .price-card__figure [data-price='usd'] {
+.currency-eur .price-card__figure [data-price='usd'],
+html:not(.currency-eur) .price-card__figure [data-tier-price='eur'],
+.currency-eur .price-card__figure [data-tier-price='usd'] {
     display: none;
 }
 
 /* The monthly line under the yearly figure: the same currency rule, and the
    minimum EmailEngine release for monthly license keys in a quieter tone. */
 html:not(.currency-eur) .price-card__monthly [data-price-monthly='eur'],
-.currency-eur .price-card__monthly [data-price-monthly='usd'] {
+.currency-eur .price-card__monthly [data-price-monthly='usd'],
+html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
+.currency-eur .price-card__monthly [data-tier-price-monthly='usd'] {
     display: none;
 }
 
@@ -1582,7 +1612,7 @@ html:not(.currency-eur) .price-card__monthly [data-price-monthly='eur'],
 
 .price-card__note {
     color: var(--color-muted);
-    font-size: 1.05em;
+    font-size: 1em;
     margin: 0 0 22px;
 }
 
@@ -1593,8 +1623,14 @@ html:not(.currency-eur) .price-card__monthly [data-price-monthly='eur'],
     margin: 0 0 10px;
 }
 
+.price-card__fine {
+    color: var(--color-muted);
+    font-size: 0.95em;
+    margin: -10px 0 22px;
+}
+
 .price-list {
-    font-size: 1.1em;
+    font-size: 1.05em;
     list-style: none;
     margin: 0 0 26px;
     padding: 0;
@@ -1617,76 +1653,7 @@ html:not(.currency-eur) .price-card__monthly [data-price-monthly='eur'],
     width: 21px;
 }
 
-@media only screen and (max-width: 900px) {
-    .pricing {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* The tier layout. html.price-tiers is set by the head script only when
-   region.js lists a tier, so none of this applies to the two-card layout above.
-   One tier shown: three equal cards, Enterprise third. Both shown
-   (html.price-tiers-full): Developer, Starter and Business side by side, and
-   Enterprise as a full-width row below. */
-.section-subtitle[data-tier] {
-    text-wrap: balance;
-}
-
-.price-card__head {
-    margin: 0 0 14px;
-}
-
-.price-card__head .price-card__title {
-    margin-bottom: 2px;
-}
-
-.price-card__tagline {
-    color: var(--color-muted);
-    font-size: 1.1em;
-    margin: 0;
-}
-
-.price-card__fine {
-    color: var(--color-muted);
-    font-size: 0.95em;
-    margin: -10px 0 22px;
-}
-
-.price-tiers .pricing {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.price-tiers .price-card {
-    display: flex;
-    flex-direction: column;
-    padding: 2em 1.7em;
-}
-
-.price-tiers .price-card > .btn-row {
-    margin-top: auto;
-}
-
-.price-tiers .price-card > .btn-row .btn {
-    flex: 1 1 100%;
-}
-
-.price-tiers-full .price-card--enterprise > .btn-row .btn {
-    flex: 0 0 auto;
-}
-
-.price-tiers .price-card__figure {
-    font-size: 2.6em;
-}
-
-.price-tiers .price-card__note {
-    font-size: 1em;
-}
-
-.price-tiers .price-list {
-    font-size: 1.05em;
-}
-
-.price-tiers-full .price-card--enterprise {
+.price-card--enterprise {
     align-items: start;
     column-gap: 48px;
     display: grid;
@@ -1694,35 +1661,48 @@ html:not(.currency-eur) .price-card__monthly [data-price-monthly='eur'],
     grid-template-columns: 1fr 1fr;
 }
 
-.price-tiers-full .price-card--enterprise > * {
+.price-card--enterprise > * {
     grid-column: 1;
 }
 
-.price-tiers-full .price-card--enterprise > .price-list {
+.price-card--enterprise > .price-list {
     grid-column: 2;
     grid-row: 1 / span 4;
     margin: 0;
 }
 
+.price-card--enterprise > .btn-row .btn {
+    flex: 0 0 auto;
+}
+
+.pricing__lead {
+    text-wrap: balance;
+}
+
+.pricing__foot {
+    text-align: center;
+    text-wrap: balance;
+}
+
 /* Three columns get cramped below about 1100px (taglines and list items wrap
    and the figures stop lining up), so the cards stack there, at a readable width. */
 @media only screen and (max-width: 1100px) {
-    .price-tiers .pricing {
+    .pricing {
         grid-template-columns: 1fr;
         margin-left: auto;
         margin-right: auto;
         max-width: 640px;
     }
 
-    .price-tiers-full .price-card--enterprise {
+    .price-card--enterprise {
         display: block;
     }
 
-    .price-tiers-full .price-card--enterprise > .price-list {
+    .price-card--enterprise > .price-list {
         margin: 0 0 26px;
     }
 
-    .price-tiers-full .price-card--enterprise > .btn-row .btn {
+    .price-card--enterprise > .btn-row .btn {
         flex: 1 1 100%;
     }
 }
