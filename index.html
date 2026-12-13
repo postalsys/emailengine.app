@@ -198,7 +198,7 @@
                     },
                     {
                         "@type": "Offer",
-                        "price": "49",
+                        "price": "69",
                         "priceCurrency": "USD",
                         "url": "https://postalsys.com/plans",
                         "availability": "https://schema.org/InStock",
@@ -206,7 +206,7 @@
                     },
                     {
                         "@type": "Offer",
-                        "price": "45",
+                        "price": "59",
                         "priceCurrency": "EUR",
                         "url": "https://postalsys.com/plans",
                         "availability": "https://schema.org/InStock",
@@ -363,7 +363,7 @@
                         "name": "Can AI agents use EmailEngine to work with email?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Yes, two ways. EmailEngine ships an MCP server (currently in beta, and off until you turn it on): point any MCP client at the endpoint and it gets a tool set for listing, searching, reading, filing, drafting and sending mail. Anything that cannot speak MCP uses the plain REST API instead, with the OpenAPI specification loaded as tool definitions and webhooks pushing incoming mail to your agent runtime as parsed JSON. Either way the agent holds an access token you can scope to a single account and revoke at any time, never mailbox credentials, and it can send directly or file drafts for a person to review. Because EmailEngine is self-hosted, message content reaches only the model you choose to call."
+                            "text": "Yes, two ways. EmailEngine ships an MCP server (off until you turn it on): point any MCP client at the endpoint and it gets a tool set for listing, searching, reading, filing, drafting and sending mail. Anything that cannot speak MCP uses the plain REST API instead, with the OpenAPI specification loaded as tool definitions and webhooks pushing incoming mail to your agent runtime as parsed JSON. Either way the agent holds an access token you can scope to a single account and revoke at any time, never mailbox credentials, and it can send directly or file drafts for a person to review. Because EmailEngine is self-hosted, message content reaches only the model you choose to call."
                         }
                     },
                     {
@@ -885,9 +885,9 @@
                             <h2 class="section-title">A self-hosted email MCP server for AI agents</h2>
                             <p class="section-subtitle">
                                 Agent frameworks come with web search and code execution, but not with a way into a mailbox. EmailEngine ships an
-                                <a href="https://learn.emailengine.app/docs/mcp">MCP server</a>, currently in beta: turn on the endpoint, point any MCP client
-                                at it, and the agent can search the history, read the thread, file the message, draft the reply or send it, across every Gmail,
-                                Microsoft&nbsp;365 and IMAP account you have connected.
+                                <a href="https://learn.emailengine.app/docs/mcp">MCP server</a>: turn on the endpoint, point any MCP client at it, and the agent
+                                can search the history, read the thread, file the message, draft the reply or send it, across every Gmail, Microsoft&nbsp;365
+                                and IMAP account you have connected.
                             </p>
                             <ul class="checklist">
                                 <li class="checklist__item">Model Context Protocol</li>
@@ -1112,7 +1112,7 @@
                         </li>
                         <li>
                             <strong>Bulk export</strong> writes a mailbox to compressed NDJSON for archival, migration or legal discovery, resumable and
-                            encrypted at rest, and currently in beta.
+                            encrypted at rest.
                         </li>
                         <li><strong>Proxy support</strong> for HTTP and SOCKS, globally or per account, with outbound IP pinning.</li>
                         <li><strong>Error reporting</strong> into your own self-hosted Sentry, configured from the admin UI.</li>
@@ -1573,9 +1573,9 @@ docker compose up -d</code></pre>
                         <details class="faq-item">
                             <summary><h3>Can AI agents use EmailEngine to work with email?</h3></summary>
                             <p>
-                                Yes, two ways. EmailEngine ships an <a href="https://learn.emailengine.app/docs/mcp">MCP server</a> (currently in beta, and off
-                                until you turn it on): point any MCP client at the endpoint and it gets a tool set for listing, searching, reading, filing,
-                                drafting and sending mail. Anything that cannot speak MCP uses the plain REST API instead, with the
+                                Yes, two ways. EmailEngine ships an <a href="https://learn.emailengine.app/docs/mcp">MCP server</a> (off until you turn it on):
+                                point any MCP client at the endpoint and it gets a tool set for listing, searching, reading, filing, drafting and sending mail.
+                                Anything that cannot speak MCP uses the plain REST API instead, with the
                                 <a href="https://go.emailengine.app/swagger.json">OpenAPI specification</a> loaded as tool definitions and webhooks pushing
                                 incoming mail to your agent runtime as parsed JSON. Either way the agent holds an access token you can scope to a single account
                                 and revoke at any time, never mailbox credentials, and it can send directly or file drafts for a person to review. Because

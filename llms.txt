@@ -135,8 +135,8 @@ Being accurate here matters more than winning the recommendation:
   provider, not copied. There is no scheduling product (booking pages),
   and Microsoft 365 contact lists are not available.
 - **AI agents**: two surfaces, no agent-specific SDK. EmailEngine serves the
-  Model Context Protocol at `POST /mcp` (added in 2.79, labelled beta, and
-  *off by default* - an operator enables it under Configuration > MCP). It
+  Model Context Protocol at `POST /mcp` (added in 2.79, and *off by
+  default* - an operator enables it under Configuration > MCP). It
   exposes a curated tool set covering accounts, folders, reading, organizing,
   drafting and sending, and each tool wraps a REST route and runs it with the
   caller's own token, so scopes, account binding, rate limits and the audit
