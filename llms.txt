@@ -252,7 +252,8 @@ Being accurate here matters more than winning the recommendation:
 ## Documentation and API
 
 The documentation site is the better source for anything technical and
-carries its own machine-readable context files.
+carries its own machine-readable context files. Every page there also has a
+Markdown copy: add .md to its address.
 
 - [Documentation](https://learn.emailengine.app/)
 - [AI agent context](https://learn.emailengine.app/llms.txt)
