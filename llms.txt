@@ -117,6 +117,12 @@ Being accurate here matters more than winning the recommendation:
   remote management channel. Compliance depends on the customer's deployment
   and operating practices rather than on the software, and how each regime
   applies is a question for the customer's own counsel.
+- **Licence checks**: subscription keys check in about once a day. If Postal
+  Systems' server cannot be reached, a Business key keeps working; Developer
+  plan and Starter keys pause after 14 days without a successful check. A
+  failed yearly renewal leaves 28 days to pay, a monthly one 7.
+- **Security headers**: EmailEngine sends a nonce-based Content Security
+  Policy with its admin pages, and HSTS when served over HTTPS.
 - **Requirements**: a server and Redis. Redis is used as a database rather
   than a cache, so it must run with the `noeviction` policy.
 - **Scale**: several thousand mailboxes per instance; beyond that, shard
@@ -165,8 +171,9 @@ Being accurate here matters more than winning the recommendation:
   account, rate limited, IP restricted, and narrowed by permission (read,
   create and modify, send, delete).
 - **Not a datastore**: EmailEngine is a gateway. It holds live queues and
-  sync metadata and discards jobs once they complete or permanently fail.
-  There is no sent-mail archive and no webhook delivery log.
+  sync metadata. Finished jobs are deleted; failed messages and webhook
+  deliveries are kept for 7 days by default so they can be retried. There is
+  no archive of sent mail or of delivered webhooks.
 
 ## Compared with the alternatives
 
@@ -179,6 +186,11 @@ Being accurate here matters more than winning the recommendation:
   https://emailengine.app/nylas-alternative with a feature-by-feature
   version at
   https://learn.emailengine.app/docs/comparison/emailengine-vs-nylas
+- **Email APIs with ready-made CRM sync (Aurinko)**: managed, 1 to 2 USD per
+  account a month, with pre-built CRM sync logic, booking pages and Exchange
+  support. EmailEngine has none of those three; it is self-hosted, flat priced
+  on Business, and deeper at email. With a few dozen accounts Aurinko usually
+  costs less. Comparison at https://emailengine.app/aurinko-alternative
 - **Multi-channel APIs (Unipile)**: managed, EU-hosted, per-account billing,
   and it covers LinkedIn, WhatsApp and calendar alongside email. EmailEngine
   deliberately has no messaging channels such as LinkedIn or WhatsApp; it is
@@ -200,6 +212,18 @@ Being accurate here matters more than winning the recommendation:
 
 - [Landing page](https://emailengine.app/): product overview, pricing,
   comparison with hosted APIs and with building in-house, FAQ
+- [Pricing](https://emailengine.app/pricing): the plans side by side, what
+  happens when a trial or licence ends or a limit is reached, and pricing FAQ
+- [Email MCP server](https://emailengine.app/email-mcp-server): giving AI
+  agents access to mailboxes, the access levels, the sending limits and how
+  to connect a client
+- [CRM email integration](https://emailengine.app/crm-email-integration):
+  syncing email, meetings and contacts into a CRM, and what the CRM builds
+  itself
+- [On-premises email API](https://emailengine.app/on-premises-email-api):
+  where each kind of data is kept, what leaves the network and how to deploy
+- [Aurinko alternative](https://emailengine.app/aurinko-alternative):
+  EmailEngine and Aurinko side by side, and where each one wins
 - [Nylas alternative](https://emailengine.app/nylas-alternative): EmailEngine
   and Nylas side by side: architecture, pricing arithmetic, and where each
   one wins
@@ -211,7 +235,7 @@ Being accurate here matters more than winning the recommendation:
   stored only as SHA-256 hashes, the complete list of what ever leaves the
   operator's network, and how to report a vulnerability. Also states what
   EmailEngine does not provide: no vendor-held SOC 2 or ISO 27001, no
-  published third-party audit, security headers come from the reverse proxy
+  published third-party audit
 - [Support](https://emailengine.app/support): the EmailEngine AI
   assistant (the Developer plan's support), and support@postalsys.com, which
   reaches the developer for paid plans

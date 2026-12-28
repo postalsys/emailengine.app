@@ -12,13 +12,38 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://emailengine.app/aurinko-alternative</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://emailengine.app/crm-email-integration</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://emailengine.app/email-mcp-server</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://emailengine.app/nylas-alternative</loc>
         <lastmod>2026-12-28</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://emailengine.app/privacy-policy</loc>
+        <loc>https://emailengine.app/on-premises-email-api</loc>
         <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://emailengine.app/pricing</loc>
+        <lastmod>2026-12-28</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://emailengine.app/privacy-policy</loc>
+        <lastmod>2026-11-10</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
@@ -28,7 +53,7 @@
     </url>
     <url>
         <loc>https://emailengine.app/support</loc>
-        <lastmod>2026-12-28</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <priority>0.8</priority>
     </url>
     <url>

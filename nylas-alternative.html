@@ -176,7 +176,7 @@
                         "name": "How do the costs actually compare?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "EmailEngine has three plans, plus the server and Redis you run it on. The Developer plan is free for development and testing. Starter is 490 USD or 450 EUR per year for up to 25 email accounts per server, and Business is 1,450 USD or 1,200 EUR per year, flat, for unlimited mailboxes. Nylas publishes per-account pricing: as of mid-2026, a base fee plus roughly 1.50 to 2 USD per connected account per month on the full platform. Under about twenty accounts Nylas is the smaller bill, Starter is the smaller one from there up to its 25 per server, and Business from about sixty to seventy-five accounts, after which the gap grows linearly with your user count. Both pricing pages change; check them rather than this paragraph."
+                            "text": "EmailEngine has three plans, plus the server and Redis you run it on. The Developer plan is free for development and testing. Starter is 490 USD or 450 EUR per year for up to 25 email accounts per server, and Business is 1,450 USD or 1,200 EUR per year, flat, for unlimited mailboxes. Nylas publishes per-account pricing: as of December 2026, a free plan for five accounts, then a base fee from 15 USD a month plus 1.75 to 2.25 USD per further account per month. Under about twenty accounts Nylas is the smaller bill, Starter is the smaller one from there up to its 25 per server, and Business from about sixty to seventy accounts, after which the gap grows linearly with your user count. Both pricing pages change; check them rather than this paragraph."
                         }
                     },
                     {
@@ -184,7 +184,7 @@
                         "name": "What are the main alternatives to Nylas?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Broadly two kinds. Other managed, per-account APIs such as Unipile keep the hosted model and swap one vendor for another, which matters most if you also need channels like LinkedIn or WhatsApp. EmailEngine is the other kind: self-hosted, flat plans with a free one for development, and no third party ever holding your users' mail. So the real question behind Nylas alternatives is whether you want to leave managed hosting or just change managed vendors."
+                            "text": "Broadly two kinds. Other managed, per-account APIs such as Unipile and Aurinko keep the hosted model and swap one vendor for another, which matters most if you also need channels like LinkedIn or WhatsApp. EmailEngine is the other kind: self-hosted, flat plans with a free one for development, and no third party ever holding your users' mail. So the real question behind Nylas alternatives is whether you want to leave managed hosting or just change managed vendors."
                         }
                     }
                 ]
@@ -199,8 +199,8 @@
                 <nav class="site-header__links">
                     <a href="https://learn.emailengine.app/">Documentation</a>
                     <a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a>
-                    <a href="/#ai-agents">AI agents</a>
-                    <a href="/#pricing">Pricing</a>
+                    <a href="/email-mcp-server">AI agents</a>
+                    <a href="/pricing">Pricing</a>
                     <a href="/#compare">Compare</a>
                     <a href="/support">Support</a>
                     <a href="https://blog.emailengine.app/">Blog</a>
@@ -221,8 +221,8 @@
                     <ul class="mobile-menu__panel">
                         <li><a href="https://learn.emailengine.app/">Documentation</a></li>
                         <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a></li>
-                        <li><a href="/#ai-agents">AI agents</a></li>
-                        <li><a href="/#pricing">Pricing</a></li>
+                        <li><a href="/email-mcp-server">AI agents</a></li>
+                        <li><a href="/pricing">Pricing</a></li>
                         <li><a href="/#compare">Compare</a></li>
                         <li><a href="/support">Support</a></li>
                         <li><a href="https://blog.emailengine.app/">Blog</a></li>
@@ -361,7 +361,7 @@
                 </p>
                 <div class="btn-row btn-row--center">
                     <a class="btn btn--primary btn--large" href="/#downloads">Download EmailEngine</a>
-                    <a class="btn btn--large" href="/#pricing">See pricing</a>
+                    <a class="btn btn--large" href="/pricing">See pricing</a>
                 </div>
             </div>
         </section>
@@ -476,9 +476,9 @@
             <div class="container">
                 <h2 class="section-title">Nylas pricing vs EmailEngine's plans</h2>
                 <p class="section-subtitle section-subtitle--spaced">
-                    Both vendors publish their prices, so this is just multiplication. As of mid-2026, Nylas' full platform starts at $15 a month including five
-                    connected accounts, then roughly $1.50 to $2 for each further account per month;
-                    <a href="https://www.nylas.com/pricing/" rel="nofollow">check the current rates</a>. EmailEngine's <a href="/#pricing">Starter plan</a> is
+                    Both vendors publish their prices, so this is just multiplication. As of December 2026, Nylas has a free plan for five connected accounts.
+                    Paid plans start at $15 a month with ten accounts, then cost $1.75 to $2.25 a month for each further one;
+                    <a href="https://www.nylas.com/pricing/" rel="nofollow">check the current rates</a>. EmailEngine's <a href="/pricing">Starter plan</a> is
                     <span data-tier-price="local">$490 or €450</span> a year for up to 25 email accounts per server, and Business is
                     <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited mailboxes, plus the server and Redis you run it on. Development
                     and testing are free on the Developer plan.
@@ -495,34 +495,34 @@
                         <tbody>
                             <tr>
                                 <th scope="row">10</th>
-                                <td>≈ $270 to 300</td>
+                                <td>$180</td>
                                 <td rowspan="2"><span data-tier-price="local">$490</span> on Starter</td>
                             </tr>
                             <tr>
                                 <th scope="row">25</th>
-                                <td>≈ $540 to 660</td>
+                                <td>≈ $520 to 590</td>
                             </tr>
                             <tr>
                                 <th scope="row">100</th>
-                                <td>≈ $1,890 to 2,460</td>
+                                <td>≈ $2,090 to 2,390</td>
                                 <td rowspan="3"><span data-price="local">$1,450</span> on Business, flat</td>
                             </tr>
                             <tr>
                                 <th scope="row">500</th>
-                                <td>≈ $9,090 to 12,060</td>
+                                <td>≈ $10,490 to 11,990</td>
                             </tr>
                             <tr>
                                 <th scope="row">5,000</th>
-                                <td>≈ $90,090 to 120,060</td>
+                                <td>≈ $104,990 to 119,990</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <p class="cmp__foot">
                     Under about twenty mailboxes Nylas is the smaller bill. Starter is the smaller one from there up to its 25 accounts per server, and Business
-                    from about sixty to seventy-five mailboxes, after which the gap grows linearly with your customer count. Between those two points,
-                    per-account billing is cheaper on price alone. What the per-account fee buys is real: someone else runs the infrastructure, holds the
-                    certifications and carries the pager. Add your own infrastructure and operating time to EmailEngine's column before deciding.
+                    from about sixty to seventy mailboxes, after which the gap grows linearly with your customer count. Between those two points, per-account
+                    billing is cheaper on price alone. What the per-account fee buys is real: someone else runs the infrastructure, holds the certifications and
+                    carries the pager. Add your own infrastructure and operating time to EmailEngine's column before deciding.
                 </p>
             </div>
         </section>
@@ -572,19 +572,20 @@
                             EmailEngine has three plans, plus the server and Redis you run it on. The Developer plan is free for development and testing.
                             Starter is <span data-tier-price="local">$490 or €450</span> a year for up to 25 email accounts per server, and Business is
                             <span data-price="local">$1,450 or €1,200</span> a year, flat, for unlimited mailboxes. Nylas publishes per-account pricing: as of
-                            mid-2026, a base fee plus roughly $1.50 to $2 per connected account per month on the full platform. Under about twenty accounts
-                            Nylas is the smaller bill, Starter is the smaller one from there up to its 25 per server, and Business from about sixty to
-                            seventy-five accounts, after which the gap grows linearly with your user count. Both pricing pages change; check them rather than
-                            this paragraph.
+                            December 2026, a free plan for five accounts, then a base fee from $15 a month plus $1.75 to $2.25 per further account per month.
+                            Under about twenty accounts Nylas is the smaller bill, Starter is the smaller one from there up to its 25 per server, and Business
+                            from about sixty to seventy accounts, after which the gap grows linearly with your user count. Both pricing pages change; check them
+                            rather than this paragraph.
                         </p>
                     </div>
                     <div class="faq-item">
                         <h3>What are the main alternatives to Nylas?</h3>
                         <p>
                             Broadly two kinds. Other managed, per-account APIs keep the hosted model and swap one vendor for another;
-                            <a href="/unipile-alternative">Unipile</a> is the closest, especially if you also need channels like LinkedIn or WhatsApp.
-                            EmailEngine is the other kind: self-hosted, flat plans with a free one for development, and no third party ever holding your users'
-                            mail. So the real question behind "Nylas alternatives" is whether you want to leave managed hosting or just change managed vendors.
+                            <a href="/unipile-alternative">Unipile</a> is the closest, especially if you also need channels like LinkedIn or WhatsApp, and
+                            <a href="/aurinko-alternative">Aurinko</a> adds ready-made CRM sync. EmailEngine is the other kind: self-hosted, flat plans with a
+                            free one for development, and no third party ever holding your users' mail. So the real question behind "Nylas alternatives" is
+                            whether you want to leave managed hosting or just change managed vendors.
                         </p>
                     </div>
                 </div>
@@ -602,7 +603,7 @@
                 </div>
                 <div class="btn-row">
                     <a class="btn btn--large" href="/#downloads">Download EmailEngine</a>
-                    <a class="btn btn--large" href="/#pricing">See pricing</a>
+                    <a class="btn btn--large" href="/pricing">See pricing</a>
                     <a class="btn btn--large" href="https://learn.emailengine.app/docs/api/emailengine-api">Read the API reference</a>
                 </div>
             </div>
@@ -624,12 +625,26 @@
                         <h4>Product</h4>
                         <ul>
                             <li><a href="/#downloads">Download</a></li>
-                            <li><a href="/#pricing">Pricing</a></li>
-                            <li><a href="/#compare">Compare</a></li>
+                            <li><a href="/pricing">Pricing</a></li>
                             <li><a href="/security">Security</a></li>
+                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="/email-mcp-server">Email MCP server</a></li>
+                            <li><a href="/crm-email-integration">CRM email integration</a></li>
+                            <li><a href="/on-premises-email-api">On-premises email API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Compare</h4>
+                        <ul>
                             <li><a href="/nylas-alternative">Nylas alternative</a></li>
                             <li><a href="/unipile-alternative">Unipile alternative</a></li>
-                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                            <li><a href="/aurinko-alternative">Aurinko alternative</a></li>
+                            <li><a href="/#compare">Hosted email APIs</a></li>
                         </ul>
                     </div>
                     <div>
@@ -639,14 +654,6 @@
                             <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API reference</a></li>
                             <li><a href="https://learn.emailengine.app/docs/webhooks/overview">Webhooks</a></li>
                             <li><a href="https://learn.emailengine.app/docs/accounts/oauth2-setup">OAuth2 setup</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4>Guides</h4>
-                        <ul>
-                            <li><a href="https://learn.emailengine.app/docs/accounts/gmail/gmail-imap">Gmail</a></li>
-                            <li><a href="https://learn.emailengine.app/docs/accounts/microsoft-365/outlook-365">Microsoft 365</a></li>
-                            <li><a href="https://learn.emailengine.app/docs/sending/basic-sending">Sending mail</a></li>
                             <li><a href="https://learn.emailengine.app/docs/integrations/low-code">Low-code integrations</a></li>
                         </ul>
                     </div>

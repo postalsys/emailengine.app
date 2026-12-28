@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+        <title>Self-Hosted Email MCP Server for Gmail, Outlook and IMAP</title>
+        <meta
+            name="description"
+            content="Give Claude, Cursor or your own AI agent controlled access to Gmail, Microsoft 365 and IMAP mailboxes. Self-hosted, with drafts-only, reply-only and send limits."
+        />
+        <meta name="robots" content="max-image-preview:large" />
+
+        <link rel="canonical" href="https://emailengine.app/email-mcp-server" />
+        <link rel="icon" href="/images/emailengine-logo.png" />
+        <link rel="apple-touch-icon" href="/images/emailengine-logo.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="EmailEngine" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:url" content="https://emailengine.app/email-mcp-server" />
+        <meta property="og:title" content="Self-Hosted Email MCP Server for Gmail, Outlook and IMAP" />
+        <meta
+            property="og:description"
+            content="Give Claude, Cursor or your own AI agent controlled access to Gmail, Microsoft 365 and IMAP mailboxes. Self-hosted, with drafts-only, reply-only and send limits."
+        />
+        <meta property="og:image" content="https://emailengine.app/images/og-cover.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@emailengine" />
+        <meta name="twitter:title" content="Self-Hosted Email MCP Server for Gmail, Outlook and IMAP" />
+        <meta
+            name="twitter:description"
+            content="Give Claude, Cursor or your own AI agent controlled access to Gmail, Microsoft 365 and IMAP mailboxes. Self-hosted, with drafts-only, reply-only and send limits."
+        />
+        <meta name="twitter:image" content="https://emailengine.app/images/og-cover.png" />
+
+        <link rel="stylesheet" href="/css/styles.css" />
+        <link rel="stylesheet" href="/css/fonts.css" />
+
+        <script defer data-domain="emailengine.app" data-api="https://a.emailengine.app/e" src="https://a.emailengine.app/pv.js"></script>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": "https://emailengine.app/email-mcp-server",
+                "url": "https://emailengine.app/email-mcp-server",
+                "name": "Self-Hosted Email MCP Server for Gmail, Outlook and IMAP",
+                "description": "Give Claude, Cursor or your own AI agent controlled access to Gmail, Microsoft 365 and IMAP mailboxes. Self-hosted, with drafts-only, reply-only and send limits.",
+                "isPartOf": { "@id": "https://emailengine.app/#website" },
+                "about": { "@id": "https://emailengine.app/#software" },
+                "publisher": { "@id": "https://emailengine.app/#organization" },
+                "breadcrumb": {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "EmailEngine", "item": "https://emailengine.app/" },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Self-Hosted Email MCP Server for Gmail, Outlook and IMAP",
+                            "item": "https://emailengine.app/email-mcp-server"
+                        }
+                    ]
+                }
+            }
+        </script>
+        <script type="application/ld+json" data-generated="faq">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": "https://emailengine.app/email-mcp-server#faq",
+                "isPartOf": {
+                    "@id": "https://emailengine.app/#website"
+                },
+                "about": {
+                    "@id": "https://emailengine.app/#software"
+                },
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Does my email go to an AI company?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "EmailEngine runs on your server and sends mail content only to the client you connect. That client may pass it to its AI model, so choose the client and the mailbox with that in mind."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can a malicious email take over the agent?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "An incoming message can contain instructions aimed at the model, and no setting removes that risk. Limit what a misled agent could do: use Drafts only, reply-only, a send limit and one mailbox per token."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I check replies before they go out?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Choose Drafts only. The agent saves its replies in the mailbox, and EmailEngine refuses any request from it to send."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Which clients work?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Claude Code, Claude Desktop, claude.ai, Cursor, VS Code and other clients that support MCP over Streamable HTTP. See how to connect each one."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is there a record of what an agent did?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes, if you switch on the token request log. It is off by default."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What does it cost?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "MCP is part of every plan. Development and testing are free, and production plans have no charge per message."
+                        }
+                    }
+                ]
+            }
+        </script>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="container site-header__bar">
+                <a class="site-header__logo" href="/"><img src="/images/emailengine-logo.png" width="80" height="80" alt="EmailEngine" /></a>
+                <nav class="site-header__links">
+                    <a href="https://learn.emailengine.app/">Documentation</a>
+                    <a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a>
+                    <a href="/email-mcp-server">AI agents</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/#compare">Compare</a>
+                    <a href="/support">Support</a>
+                    <a href="https://blog.emailengine.app/">Blog</a>
+                </nav>
+                <a class="btn btn--primary site-header__cta" href="/#downloads">
+                    Download
+                    <svg width="1em" viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                            fill="currentColor"
+                        />
+                    </svg>
+                </a>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+                <label for="nav-toggle" class="nav-burger">Menu</label>
+                <nav class="mobile-menu">
+                    <label for="nav-toggle" class="mobile-menu__backdrop"></label>
+                    <ul class="mobile-menu__panel">
+                        <li><a href="https://learn.emailengine.app/">Documentation</a></li>
+                        <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a></li>
+                        <li><a href="/email-mcp-server">AI agents</a></li>
+                        <li><a href="/pricing">Pricing</a></li>
+                        <li><a href="/#compare">Compare</a></li>
+                        <li><a href="/support">Support</a></li>
+                        <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        <li>
+                            <a href="/#downloads"
+                                >Download
+                                <svg width="13" height="12" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M9.557 7H1a1 1 0 1 1 0-2h8.586L7.007 2.421a1 1 0 0 1 1.414-1.414l4.243 4.243c.203.202.3.47.292.736a.997.997 0 0 1-.292.735L8.42 10.964A1 1 0 1 1 7.007 9.55L9.557 7z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <section class="section page-title">
+            <div class="header-spacer"></div>
+            <div class="split">
+                <div class="split__half">
+                    <div class="split__text">
+                        <h1 class="section-title">The email MCP server you run yourself</h1>
+                        <p class="section-subtitle">
+                            Let Claude, Cursor, VS&nbsp;Code or your own agent work with Gmail, Microsoft 365 and IMAP mailboxes. You decide what each agent may
+                            read, draft and send.
+                        </p>
+                        <div class="btn-row hero-actions">
+                            <a class="btn btn--primary btn--large" href="#connect">Connect an agent</a
+                            ><a class="btn btn--large" href="https://learn.emailengine.app/docs/mcp">Read the MCP docs</a>
+                        </div>
+                        <p class="hero-note">Built into every EmailEngine plan, including the free Developer plan.</p>
+                    </div>
+                </div>
+                <div class="split__half split__media">
+                    <div class="frame frame--browser">
+                        <svg viewBox="0 0 940 623" xmlns="http://www.w3.org/2000/svg">
+                            <g fill="none" fill-rule="evenodd">
+                                <rect fill="#FFF" width="940" height="623" rx="9" />
+                                <path d="M0 36h940V9a9 9 0 0 0-9-9H9a9 9 0 0 0-9 9v27z" fill="#DFE1E6" />
+                                <circle fill="#FD6157" cx="18" cy="18" r="6" />
+                                <circle fill="#FDBD04" cx="38" cy="18" r="6" />
+                                <circle fill="#30CA2E" cx="58" cy="18" r="6" />
+                            </g>
+                        </svg>
+                        <div class="frame__screen">
+                            <picture
+                                ><source
+                                    type="image/webp"
+                                    srcset="
+                                        /images/home/mcp-consent-640.webp   640w,
+                                        /images/home/mcp-consent-1280.webp 1280w,
+                                        /images/home/mcp-consent-2048.webp 2048w
+                                    "
+                                    sizes="(max-width: 750px) calc(100vw - 50px), calc(50vw - 100px)" />
+                                <img
+                                    src="/images/home/mcp-consent.png"
+                                    width="2048"
+                                    height="1280"
+                                    decoding="async"
+                                    alt="EmailEngine asking what an MCP client may do, with separate levels for instance management, email and calendars, and Reply-only turned on"
+                            /></picture>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <p class="cred">Built by the author of <strong>Nodemailer</strong>. More than <strong>250 companies</strong> run EmailEngine in production.</p>
+            </div>
+        </section>
+        <section class="section section--flush-top">
+            <div class="container">
+                <h2 class="section-title">What an agent can do with a mailbox</h2>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3 class="feature__title">Find and summarise</h3>
+                        <p class="feature__body">Search by sender, subject, date or text, then read the whole thread as clean Markdown.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Draft replies</h3>
+                        <p class="feature__body">Save a reply in the right thread for a person to check and send.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Sort the inbox</h3>
+                        <p class="feature__body">Move, label and flag messages, and create folders.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Send, within limits</h3>
+                        <p class="feature__body">Reply on its own if you allow it, with a cap on messages per time window.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Work with calendars</h3>
+                        <p class="feature__body">Check availability, create events and answer invitations. This has its own permission.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Look after the server</h3>
+                        <p class="feature__body">Find out why a mailbox stopped syncing, or create a link to add a new one.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="limits" class="section section--ink">
+            <div class="container">
+                <h2 class="section-title">You set the limits, EmailEngine enforces them</h2>
+                <p class="section-subtitle">
+                    No client gets access until you approve it. EmailEngine checks every tool call against the client's token, whatever the model was told to
+                    do.
+                </p>
+                <div class="levels">
+                    <h3 class="levels__title">Email access for each MCP client</h3>
+                    <dl class="levels__list">
+                        <div>
+                            <dt>None</dt>
+                            <dd>No access to mail tools.</dd>
+                        </div>
+                        <div>
+                            <dt>Read-only</dt>
+                            <dd>Can search and read mail without changing it.</dd>
+                        </div>
+                        <div>
+                            <dt>Drafts only</dt>
+                            <dd>Can also file mail and save drafts. A person sends them.</dd>
+                        </div>
+                        <div>
+                            <dt>Mail agent</dt>
+                            <dd>Can also send mail. You can limit it to replies and cap how much it sends.</dd>
+                        </div>
+                        <div>
+                            <dt>Full access</dt>
+                            <dd>Adds tools to delete messages and folders.</dd>
+                        </div>
+                    </dl>
+                    <p class="levels__note">
+                        An incoming message can contain instructions to forward a private invoice. With Drafts only, EmailEngine refuses the send request. You
+                        can limit a token to one mailbox and
+                        <a href="https://learn.emailengine.app/docs/mcp/access-control">enable the request log</a>, which is off by default.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3 class="feature__title">Reply only</h3>
+                        <p class="feature__body">Switch it on and the agent can answer existing messages, but not write to new recipients.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">One mailbox</h3>
+                        <p class="feature__body">Tie a token to a single account, and the agent cannot reach the others.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">No passwords</h3>
+                        <p class="feature__body">The agent holds a token you can revoke. It never sees a mailbox password or creates tokens.</p>
+                    </div>
+                </div>
+                <div class="levels levels--four">
+                    <h3 class="levels__title">Managing EmailEngine itself</h3>
+                    <p class="levels__intro">
+                        An MCP client can also look after the server. Ask why a mailbox stopped syncing, and it reads the account's state and connection log. To
+                        add a mailbox, it can create a setup link, so nobody has to type a password into a chat.
+                    </p>
+                    <dl class="levels__list">
+                        <div>
+                            <dt>None</dt>
+                            <dd>No access to management tools.</dd>
+                        </div>
+                        <div>
+                            <dt>Observe</dt>
+                            <dd>Can read accounts, settings, queues and logs without changing them.</dd>
+                        </div>
+                        <div>
+                            <dt>Operate</dt>
+                            <dd>Can also add and reconnect accounts, change settings and retry failed webhooks.</dd>
+                        </div>
+                        <div>
+                            <dt>Administer</dt>
+                            <dd>Can also delete accounts, revoke tokens and manage webhook routes.</dd>
+                        </div>
+                    </dl>
+                    <p class="levels__note">
+                        You grant this separately from email access, but connection logs can show folder names and subjects. No level lets a client create
+                        access tokens or read stored passwords.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="connect" class="section">
+            <div class="container">
+                <h2 class="section-title">Connect your first agent</h2>
+                <p class="section-subtitle section-subtitle--spaced">
+                    You need a running EmailEngine with at least one mailbox. <a href="/#quickstart">Install it first</a>.
+                </p>
+                <div class="connect">
+                    <ol class="steps steps--plain">
+                        <li>
+                            <h3>Switch on MCP</h3>
+                            <p>It is off by default. Open <strong>Configuration</strong> and then <strong>MCP</strong> in the admin interface.</p>
+                        </li>
+                        <li>
+                            <h3>Choose what the agent may do</h3>
+                            <p>Name the agent, pick its access levels and, ideally, limit it to one account.</p>
+                        </li>
+                        <li>
+                            <h3>Paste the setup into your client</h3>
+                            <p>
+                                EmailEngine creates the token and a ready-made setup for Claude Code, Cursor and other clients. Claude Desktop and claude.ai
+                                sign in with OAuth instead.
+                            </p>
+                        </li>
+                    </ol>
+                    <div class="frame--plain">
+                        <picture
+                            ><source
+                                type="image/webp"
+                                srcset="/images/home/mcp-connect-840.webp 840w, /images/home/mcp-connect-1680.webp 1680w"
+                                sizes="(max-width: 900px) calc(100vw - 30px), 600px" />
+                            <img
+                                src="/images/home/mcp-connect.png"
+                                width="1680"
+                                height="1093"
+                                loading="lazy"
+                                decoding="async"
+                                alt="Access levels for a new agent: Observe for instance management, Read-only for email, and no calendar access"
+                        /></picture>
+                    </div>
+                </div>
+                <div class="code-card connect__code">
+                    <div class="code-card__bar">
+                        <span class="code-card__dot"></span><span class="code-card__dot"></span><span class="code-card__dot"></span
+                        ><span class="code-card__label">The generated command for Claude Code</span>
+                    </div>
+                    <pre><code>claude mcp add --transport http emailengine \
+  https://emailengine.example.com/mcp \
+  --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
+                </div>
+            </div>
+        </section>
+        <section id="fit" class="section section--flush-top">
+            <div class="container">
+                <h2 class="section-title section-title--spaced">Is this the right tool?</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3 class="card__title">A good fit</h3>
+                        <p class="card__body">
+                            You give agents access to several mailboxes, to different providers or to your customers' accounts, and you need the same rules for
+                            all of them.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card__title">Better served elsewhere</h3>
+                        <p class="card__body">
+                            You want an assistant to read your own single Gmail or Outlook mailbox. The connector built into your assistant is simpler and needs
+                            no server.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card__title">Building your own agent</h3>
+                        <p class="card__body">
+                            Use the same mailboxes through the <a href="https://learn.emailengine.app/docs/api/emailengine-api">REST API</a>, and let a
+                            <a href="https://learn.emailengine.app/docs/mcp/agent-mailboxes">webhook wake your agent</a> when mail arrives.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="faq" class="section section--flush-top">
+            <div class="container">
+                <h2 class="section-title section-title--spaced">Questions about agents and email</h2>
+                <div class="faq faq--accordion">
+                    <details class="faq-item">
+                        <summary><h3>Does my email go to an AI company?</h3></summary>
+                        <p>
+                            EmailEngine runs on your server and sends mail content only to the client you connect. That client may pass it to its AI model, so
+                            choose the client and the mailbox with that in mind.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Can a malicious email take over the agent?</h3></summary>
+                        <p>
+                            An incoming message can contain instructions aimed at the model, and no setting removes that risk. Limit what a misled agent could
+                            do: use Drafts only, reply-only, a send limit and one mailbox per token.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Can I check replies before they go out?</h3></summary>
+                        <p>Yes. Choose Drafts only. The agent saves its replies in the mailbox, and EmailEngine refuses any request from it to send.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Which clients work?</h3></summary>
+                        <p>
+                            Claude Code, Claude Desktop, claude.ai, Cursor, VS&nbsp;Code and other clients that support MCP over Streamable HTTP. See
+                            <a href="https://learn.emailengine.app/docs/mcp/connect-clients">how to connect each one</a>.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Is there a record of what an agent did?</h3></summary>
+                        <p>
+                            Yes, if you switch on the <a href="https://learn.emailengine.app/docs/mcp/access-control">token request log</a>. It is off by
+                            default.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>What does it cost?</h3></summary>
+                        <p>
+                            MCP is part of every plan. Development and testing are free, and <a href="/pricing">production plans</a> have no charge per message.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section id="next" class="section section--blue section--cta">
+            <div class="container">
+                <div class="cta-titles">
+                    <h2 class="section-title">Give an agent its first mailbox</h2>
+                    <p class="section-subtitle">Install EmailEngine, connect a test mailbox and start with Drafts only.</p>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn--large plausible-event-name=Trial+Intent plausible-event-location=mcp" href="/#quickstart"
+                        >Install &amp; start a free trial</a
+                    ><a class="btn btn--large" href="/pricing">See pricing</a>
+                </div>
+            </div>
+            <div class="wave">
+                <svg viewBox="0 0 1695 57" preserveAspectRatio="none">
+                    <path
+                        d="M0 23c135.4 19 289.6 28.5 462.5 28.5C721.9 51.5 936.7 1 1212.2 1 1395.8.9 1556.7 8.3 1695 23v34H0V23z"
+                        fill="#fff"
+                        fill-rule="evenodd"
+                    />
+                </svg>
+            </div>
+        </section>
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-nav">
+                    <div>
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="/#downloads">Download</a></li>
+                            <li><a href="/pricing">Pricing</a></li>
+                            <li><a href="/security">Security</a></li>
+                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="/email-mcp-server">Email MCP server</a></li>
+                            <li><a href="/crm-email-integration">CRM email integration</a></li>
+                            <li><a href="/on-premises-email-api">On-premises email API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Compare</h4>
+                        <ul>
+                            <li><a href="/nylas-alternative">Nylas alternative</a></li>
+                            <li><a href="/unipile-alternative">Unipile alternative</a></li>
+                            <li><a href="/aurinko-alternative">Aurinko alternative</a></li>
+                            <li><a href="/#compare">Hosted email APIs</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Documentation</h4>
+                        <ul>
+                            <li><a href="https://learn.emailengine.app/docs/installation">Installation</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API reference</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/webhooks/overview">Webhooks</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/accounts/oauth2-setup">OAuth2 setup</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/integrations/low-code">Low-code integrations</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/used-by">Who uses our libraries</a></li>
+                            <li><a href="/support">Support</a></li>
+                            <li><a href="https://github.com/postalsys/emailengine">GitHub</a></li>
+                            <li><a href="mailto:info@emailengine.app">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="site-footer__inner">
+                    <div class="site-footer__meta">
+                        <span>© 2021-2026 Postal Systems OÜ</span>
+                        <nav class="site-footer__links">
+                            <a href="https://postalsys.com/tos">Terms of Service</a>
+                            <a href="/privacy-policy">Privacy Policy</a>
+                            <a href="https://emailengine.dev/license.html">EmailEngine License</a>
+                        </nav>
+                    </div>
+                    <ul class="site-footer__social">
+                        <li>
+                            <a href="https://twitter.com/emailengine" target="_blank" rel="noreferrer noopener" aria-label="EmailEngine on X">
+                                <svg width="26" height="26" viewBox="0 0 378 387" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M221.181 174.003L345.147 33H315.771L208.13 155.431L122.159 33H23L153.006 218.137L23 366H52.3775L166.048 236.709L256.841 366H356L221.173 174.003H221.18H221.181ZM180.943 219.768L167.771 201.332L62.9633 54.6399H108.086L192.667 173.026L205.839 191.462L315.785 345.345H270.662L180.943 219.775V219.768Z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/postalsys/emailengine" target="_blank" rel="noreferrer noopener" aria-label="EmailEngine on GitHub">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 496 512">
+                                    <path
+                                        d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

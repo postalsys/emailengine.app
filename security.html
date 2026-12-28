@@ -86,15 +86,15 @@
                         "name": "Who sets security headers like CSP and HSTS?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Your reverse proxy. EmailEngine binds to localhost by default and is designed to run behind Caddy, nginx or a similar proxy that terminates TLS and adds security headers; the documentation ships ready-made configurations for both. The application does not emit CSP or HSTS headers itself."
+                            "text": "EmailEngine does. It sends a nonce-based Content Security Policy with its admin pages, so only the scripts it rendered itself can run, and HSTS when it is served over HTTPS. It is designed to run behind Caddy, nginx or a similar proxy, which can add stricter rules for your own domain; the documentation has ready-made configurations."
                         }
                     },
                     {
                         "@type": "Question",
-                        "name": "How isolated are custom webhook functions?",
+                        "name": "Can operator scripts run in EmailEngine?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Webhook filter and transform functions run in an isolated execution context with a restricted set of globals and an enforced timeout, and only administrators can author them. This is an isolation mechanism, not a hardened security sandbox: treat script authoring as an admin-level privilege and never expose it to untrusted users."
+                            "text": "Only in webhook routes that still use them, and only until 1 July 2027. The code-free filters and templates that replace them run no scripts. The older filter and transform functions run in an isolated context with a restricted set of globals and an enforced timeout, and only administrators can write them. That is not a hardened security sandbox, so treat writing them as an admin-level privilege."
                         }
                     },
                     {
@@ -125,8 +125,8 @@
                 <nav class="site-header__links">
                     <a href="https://learn.emailengine.app/">Documentation</a>
                     <a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a>
-                    <a href="/#ai-agents">AI agents</a>
-                    <a href="/#pricing">Pricing</a>
+                    <a href="/email-mcp-server">AI agents</a>
+                    <a href="/pricing">Pricing</a>
                     <a href="/#compare">Compare</a>
                     <a href="/support">Support</a>
                     <a href="https://blog.emailengine.app/">Blog</a>
@@ -147,8 +147,8 @@
                     <ul class="mobile-menu__panel">
                         <li><a href="https://learn.emailengine.app/">Documentation</a></li>
                         <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a></li>
-                        <li><a href="/#ai-agents">AI agents</a></li>
-                        <li><a href="/#pricing">Pricing</a></li>
+                        <li><a href="/email-mcp-server">AI agents</a></li>
+                        <li><a href="/pricing">Pricing</a></li>
                         <li><a href="/#compare">Compare</a></li>
                         <li><a href="/support">Support</a></li>
                         <li><a href="https://blog.emailengine.app/">Blog</a></li>
@@ -194,8 +194,8 @@
                     <div class="card">
                         <h3 class="card__title">The smallest useful footprint</h3>
                         <p class="card__body">
-                            What EmailEngine keeps is a sync index: message IDs, flags and folder structure, in your own Redis. There is no message archive, no
-                            attachment store and no webhook delivery log to protect, because none of them exist.
+                            What EmailEngine keeps is a sync index: message IDs, flags and folder structure, in your own Redis. There is no message archive and
+                            no attachment store to protect, because neither exists.
                         </p>
                     </div>
                     <div class="card">
@@ -246,15 +246,20 @@
                             <tr>
                                 <th scope="row">Queued sends and webhook deliveries</th>
                                 <td>Your Redis</td>
-                                <td>Transient; discarded once completed or permanently failed</td>
+                                <td>
+                                    Deleted once delivered. Failed ones are kept so you can retry them, for 7 days by default; you set how many and how long
+                                </td>
                             </tr>
                             <tr>
                                 <th scope="row">Message bodies, attachments, full headers</th>
                                 <td>Nowhere</td>
-                                <td>Fetched on demand from the original mailbox, never stored</td>
+                                <td>
+                                    Fetched on demand from the original mailbox. Only messages waiting to be sent, or kept for a retry, pass through the queues
+                                    above
+                                </td>
                             </tr>
                             <tr>
-                                <th scope="row">Sent-mail archive, webhook history</th>
+                                <th scope="row">Archive of sent mail or delivered webhooks</th>
                                 <td>Nowhere</td>
                                 <td>Not kept; EmailEngine is a gateway, not a datastore</td>
                             </tr>
@@ -280,7 +285,7 @@
                         <h3 class="feature__title">AES-256-GCM at rest</h3>
                         <p class="feature__body">
                             Every stored credential, OAuth2 token and secret is encrypted with AES-256-GCM: a fresh random IV and salt per value, an
-                            authentication tag checked on every read, and a 256-bit key derived with scrypt.
+                            authentication tag checked on every read, and a 256-bit key derived with PBKDF2 (600,000 iterations).
                         </p>
                     </div>
                     <div class="feature">
@@ -427,9 +432,9 @@
                     <div class="feature">
                         <h3 class="feature__title">Licence validation</h3>
                         <p class="feature__body">
-                            At most once per 24 hours, subscription licences check in with the licence key, the EmailEngine version, the application name and an
-                            instance identifier. If the check cannot be made, a 28-day grace period keeps your instance running. Perpetual licences never make
-                            this call at all: they verify offline, so neither the validation request nor the digest below exists for them.
+                            About once a day, subscription licences check in with the licence key, the EmailEngine version and an instance identifier. If our
+                            server cannot be reached, a Business licence keeps running; Developer plan and Starter keys pause after 14 days without a successful
+                            check. Perpetual licences verify offline and never make this call or send the digest below.
                         </p>
                     </div>
                     <div class="feature">
@@ -579,19 +584,20 @@
                     <div class="faq-item">
                         <h3>Who sets security headers like CSP and HSTS?</h3>
                         <p>
-                            Your reverse proxy. EmailEngine binds to localhost by default and is designed to run behind Caddy, nginx or a similar proxy that
-                            terminates TLS and adds security headers; the documentation ships
-                            <a href="https://learn.emailengine.app/docs/deployment/nginx-proxy">ready-made configurations</a>. The application does not emit CSP
-                            or HSTS headers itself.
+                            EmailEngine does. It sends a nonce-based Content Security Policy with its admin pages, so only the scripts it rendered itself can
+                            run, and HSTS when it is served over HTTPS. It is designed to run behind Caddy, nginx or a similar proxy, which can add stricter
+                            rules for your own domain; the documentation has
+                            <a href="https://learn.emailengine.app/docs/deployment/nginx-proxy">ready-made configurations</a>.
                         </p>
                     </div>
                     <div class="faq-item">
-                        <h3>How isolated are custom webhook functions?</h3>
+                        <h3>Can operator scripts run in EmailEngine?</h3>
                         <p>
-                            Webhook filter and transform functions run in an isolated execution context with a restricted set of globals and an enforced
-                            timeout, and only administrators can author them. This is an isolation mechanism, not a hardened security sandbox: treat script
-                            authoring as an admin-level privilege and never expose it to untrusted users. The
-                            <a href="https://learn.emailengine.app/docs/webhooks/pre-processing">documentation says the same thing</a>, in the same words.
+                            Only in webhook routes that still use them, and only until 1 July 2027. The
+                            <a href="https://learn.emailengine.app/docs/webhooks/webhook-routing">code-free filters and templates</a> that replace them run no
+                            scripts. The older filter and transform functions run in an isolated context with a restricted set of globals and an enforced
+                            timeout, and only administrators can write them. That is not a hardened security sandbox, so treat writing them as an admin-level
+                            privilege.
                         </p>
                     </div>
                     <div class="faq-item">
@@ -682,12 +688,26 @@
                         <h4>Product</h4>
                         <ul>
                             <li><a href="/#downloads">Download</a></li>
-                            <li><a href="/#pricing">Pricing</a></li>
-                            <li><a href="/#compare">Compare</a></li>
+                            <li><a href="/pricing">Pricing</a></li>
                             <li><a href="/security">Security</a></li>
+                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="/email-mcp-server">Email MCP server</a></li>
+                            <li><a href="/crm-email-integration">CRM email integration</a></li>
+                            <li><a href="/on-premises-email-api">On-premises email API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Compare</h4>
+                        <ul>
                             <li><a href="/nylas-alternative">Nylas alternative</a></li>
                             <li><a href="/unipile-alternative">Unipile alternative</a></li>
-                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                            <li><a href="/aurinko-alternative">Aurinko alternative</a></li>
+                            <li><a href="/#compare">Hosted email APIs</a></li>
                         </ul>
                     </div>
                     <div>
@@ -697,14 +717,6 @@
                             <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API reference</a></li>
                             <li><a href="https://learn.emailengine.app/docs/webhooks/overview">Webhooks</a></li>
                             <li><a href="https://learn.emailengine.app/docs/accounts/oauth2-setup">OAuth2 setup</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4>Guides</h4>
-                        <ul>
-                            <li><a href="https://learn.emailengine.app/docs/accounts/gmail/gmail-imap">Gmail</a></li>
-                            <li><a href="https://learn.emailengine.app/docs/accounts/microsoft-365/outlook-365">Microsoft 365</a></li>
-                            <li><a href="https://learn.emailengine.app/docs/sending/basic-sending">Sending mail</a></li>
                             <li><a href="https://learn.emailengine.app/docs/integrations/low-code">Low-code integrations</a></li>
                         </ul>
                     </div>

@@ -1600,6 +1600,10 @@ span:not(.address__ids) + .address__ids {
     margin-top: 22px;
 }
 
+.feature-grid + .levels {
+    margin-top: 44px;
+}
+
 .levels--four .levels__list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -1991,6 +1995,60 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
     margin: 18px 0 0;
 }
 
+/* The plan table on /pricing has a third column of answers. Business is the
+   plan the page recommends, so its heading takes the accent. */
+.cmp--plans thead th {
+    width: 26%;
+}
+
+.cmp--plans thead th:nth-child(2) {
+    color: inherit;
+}
+
+.cmp--plans thead th:nth-child(4) {
+    color: var(--color-accent);
+}
+
+.cmp--plans tbody th {
+    width: 22%;
+}
+
+@media only screen and (max-width: 640px) {
+    .cmp--plans table {
+        font-size: 0.95em;
+        min-width: 0;
+    }
+
+    .cmp--plans tr {
+        border-bottom: 1px solid var(--color-rule);
+        column-gap: 12px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 12px 0;
+    }
+
+    .cmp--plans th,
+    .cmp--plans td {
+        border: 0;
+        padding: 0;
+    }
+
+    .cmp--plans thead th {
+        width: auto;
+    }
+
+    .cmp--plans thead th:first-child {
+        display: none;
+    }
+
+    .cmp--plans tbody th {
+        font-size: 0.92em;
+        grid-column: 1 / -1;
+        margin-bottom: 4px;
+        width: auto;
+    }
+}
+
 /* One-line credibility strip under a comparison page's title. Those pages
    take cold search traffic from people who have never heard of EmailEngine,
    so the lineage has to be stated before the argument starts. */
@@ -2070,6 +2128,8 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
     display: grid;
     gap: 6px 26px;
     grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr);
+    /* a tall command stretches the text row, not the gap under the heading */
+    grid-template-rows: auto 1fr;
 }
 
 .steps li::before {
@@ -2121,6 +2181,48 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
 
 .steps code {
     font-family: var(--font-mono);
+}
+
+/* Steps without a command of their own, next to a product screen */
+.connect {
+    align-items: center;
+    display: grid;
+    gap: 48px;
+    grid-template-columns: 5fr 6fr;
+    margin-top: 36px;
+}
+
+.connect .steps {
+    margin-top: 0;
+}
+
+.steps--plain li {
+    grid-template-columns: 30px minmax(0, 1fr);
+}
+
+.connect__code {
+    margin-top: 36px;
+}
+
+/* A product screen without the browser frame, for a cropped card */
+.frame--plain {
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(17, 26, 44, 0.1);
+    overflow: hidden;
+}
+
+.frame--plain img {
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+@media only screen and (max-width: 900px) {
+    .connect {
+        gap: 30px;
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* An endpoint in a step can link to its API reference. The accent blue is
@@ -2222,7 +2324,8 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
     border-bottom: 1px solid var(--color-rule);
     display: grid;
     gap: 26px;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
     margin-bottom: 26px;
     padding-bottom: 26px;
 }
@@ -2247,7 +2350,13 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
     font-weight: 400;
 }
 
-@media only screen and (max-width: 750px) {
+@media only screen and (max-width: 900px) {
+    .footer-nav {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media only screen and (max-width: 620px) {
     .footer-nav {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -2812,3 +2921,84 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
 
 /* Draft-only marker so the two versions are never confused in review.
    Fixed to the bottom edge; delete along with the markup when v2 ships. */
+
+/* ------------------------------------------------------------------ */
+/* Data flow picture on the on-premises page                           */
+/* ------------------------------------------------------------------ */
+
+.flow {
+    font-size: 1.1em;
+    margin: 0 auto;
+    max-width: 460px;
+    text-align: center;
+    width: 100%;
+}
+
+.flow__out {
+    border: 1px solid var(--color-rule);
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.flow__out--quiet {
+    border-style: dashed;
+    color: var(--color-muted);
+}
+
+.flow__line {
+    color: var(--color-muted);
+    font-size: 0.92em;
+    padding: 13px 0 13px 34%;
+    position: relative;
+    text-align: left;
+}
+
+/* The arrow the label sits beside: mail runs both ways, the licence check out */
+.flow__line::before {
+    background: var(--color-accent);
+    bottom: 0;
+    content: '';
+    left: 28%;
+    position: absolute;
+    top: 0;
+    width: 3px;
+}
+
+.flow__line--thin::before {
+    background: none;
+    border-left: 2px dashed rgba(40, 40, 40, 0.35);
+    width: 0;
+}
+
+.flow__net {
+    background: var(--color-ink);
+    border-radius: 12px;
+    color: #fff;
+    padding: 18px;
+}
+
+.flow__label {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.35em;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.flow__row {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 10px;
+}
+
+.flow__box {
+    background: var(--color-ink-soft);
+    border-radius: 8px;
+    padding: 18px 10px;
+}
+
+.flow__box--main {
+    background: var(--color-accent);
+    font-weight: 600;
+}

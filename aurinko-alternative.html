@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+        <title>EmailEngine vs Aurinko: A Self-Hosted Aurinko Alternative</title>
+        <meta
+            name="description"
+            content="EmailEngine and Aurinko compared: self-hosted software or a managed service, flat plans or per-account billing, and who has CRM sync and scheduling. Including where Aurinko wins."
+        />
+        <meta name="robots" content="max-image-preview:large" />
+
+        <link rel="canonical" href="https://emailengine.app/aurinko-alternative" />
+        <link rel="icon" href="/images/emailengine-logo.png" />
+        <link rel="apple-touch-icon" href="/images/emailengine-logo.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="EmailEngine" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:url" content="https://emailengine.app/aurinko-alternative" />
+        <meta property="og:title" content="EmailEngine vs Aurinko: A Self-Hosted Aurinko Alternative" />
+        <meta
+            property="og:description"
+            content="EmailEngine and Aurinko compared: self-hosted software or a managed service, flat plans or per-account billing, and who has CRM sync and scheduling. Including where Aurinko wins."
+        />
+        <meta property="og:image" content="https://emailengine.app/images/og-cover.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@emailengine" />
+        <meta name="twitter:title" content="EmailEngine vs Aurinko: A Self-Hosted Aurinko Alternative" />
+        <meta
+            name="twitter:description"
+            content="EmailEngine and Aurinko compared: self-hosted software or a managed service, flat plans or per-account billing, and who has CRM sync and scheduling. Including where Aurinko wins."
+        />
+        <meta name="twitter:image" content="https://emailengine.app/images/og-cover.png" />
+
+        <link rel="stylesheet" href="/css/styles.css" />
+        <link rel="stylesheet" href="/css/fonts.css" />
+
+        <script defer data-domain="emailengine.app" data-api="https://a.emailengine.app/e" src="https://a.emailengine.app/pv.js"></script>
+
+        <link rel="preload" href="https://postalsys.com/region.js" as="script" />
+        <script>
+            (function () {
+                var KEY = 'psysRegion';
+                var fill = function (attr, fmt, currency, root) {
+                    if (!fmt || typeof fmt.usd !== 'string' || typeof fmt.eur !== 'string') {
+                        return false;
+                    }
+                    var spans = (root || document).querySelectorAll('[' + attr + ']');
+                    for (var i = 0; i < spans.length; i++) {
+                        var key = spans[i].getAttribute(attr);
+                        var text = fmt[key === 'local' ? currency : key];
+                        if (typeof text === 'string') {
+                            spans[i].textContent = text;
+                        }
+                    }
+                    return true;
+                };
+                var tiers = function (data, currency) {
+                    var t = data.tiers && typeof data.tiers === 'object' ? data.tiers : {};
+                    var names = ['developer', 'starter'];
+                    for (var i = 0; i < names.length; i++) {
+                        var tier = t[names[i]];
+                        if (!tier || typeof tier.accounts !== 'number' || tier.accounts <= 0 || tier.accounts % 1 !== 0) {
+                            continue;
+                        }
+                        var spans = document.querySelectorAll('[data-tier-accounts="' + names[i] + '"]');
+                        for (var j = 0; j < spans.length; j++) {
+                            spans[j].textContent = String(tier.accounts);
+                        }
+                    }
+                    var st = t.starter && typeof t.starter === 'object' ? t.starter : {};
+                    fill('data-tier-price', st.formatted, currency);
+                    fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency);
+                };
+                var applyPrices = function (data) {
+                    var currency = data.currency === 'eur' ? 'eur' : 'usd';
+                    fill('data-price', data.formatted, currency);
+                    fill('data-price-monthly', data.monthly && data.monthly.formatted, currency);
+                    tiers(data, currency);
+                };
+                var apply = function (data) {
+                    if (!data || typeof data !== 'object') {
+                        return;
+                    }
+                    document.documentElement.classList.toggle('currency-eur', data.currency === 'eur');
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', function () {
+                            applyPrices(data);
+                        });
+                    } else {
+                        applyPrices(data);
+                    }
+                };
+                try {
+                    var cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+                    if (cached && Date.now() - cached.ts < 7 * 864e5) {
+                        apply(cached.data);
+                    }
+                } catch (err) {
+                    /* corrupt cache: behave like a first visit */
+                }
+                var s = document.createElement('script');
+                s.src = 'https://postalsys.com/region.js';
+                s.onload = function () {
+                    var data = window.PSYS_REGION;
+                    if (!data) {
+                        return;
+                    }
+                    apply(data);
+                    try {
+                        localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), data: data }));
+                    } catch (err) {
+                        /* storage full or denied */
+                    }
+                };
+                document.head.appendChild(s);
+            })();
+        </script>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": "https://emailengine.app/aurinko-alternative",
+                "url": "https://emailengine.app/aurinko-alternative",
+                "name": "EmailEngine vs Aurinko: A Self-Hosted Aurinko Alternative",
+                "description": "EmailEngine and Aurinko compared: self-hosted software or a managed service, flat plans or per-account billing, and who has CRM sync and scheduling. Including where Aurinko wins.",
+                "isPartOf": { "@id": "https://emailengine.app/#website" },
+                "about": { "@id": "https://emailengine.app/#software" },
+                "publisher": { "@id": "https://emailengine.app/#organization" },
+                "breadcrumb": {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "EmailEngine", "item": "https://emailengine.app/" },
+                        { "@type": "ListItem", "position": 2, "name": "EmailEngine vs Aurinko", "item": "https://emailengine.app/aurinko-alternative" }
+                    ]
+                }
+            }
+        </script>
+        <script type="application/ld+json" data-generated="faq">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": "https://emailengine.app/aurinko-alternative#faq",
+                "isPartOf": {
+                    "@id": "https://emailengine.app/#website"
+                },
+                "about": {
+                    "@id": "https://emailengine.app/#software"
+                },
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Is EmailEngine a drop-in replacement for Aurinko?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. The concepts are similar: accounts, messages, calendars, contacts, tasks and webhooks over REST. Endpoints and payloads differ, so plan a migration. Sync logic, booking pages and add-ons from Aurinko have no equivalent."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Do users have to connect their mailboxes again?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Usually yes, through EmailEngine's sign-in form. If you use your own Google or Microsoft application and hold the refresh tokens, you can register accounts with them through the API."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Which one is cheaper?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Aurinko, for a few dozen accounts. EmailEngine Business is $1,450 or €1,200 a year for any number, which is the smaller bill from about 60 to 120 accounts, before your own hosting and operating time."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Does EmailEngine have CRM sync?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "It has the API for it, not the finished logic. See email integration for CRMs for what you get and what you build."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Does Aurinko store my users' mail?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Its site describes Aurinko as an API gateway that does not store client data. The mail still passes through its cloud. With EmailEngine it passes only through your own servers."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What are other alternatives to Aurinko?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Hosted services such as Nylas and Unipile keep the managed model. EmailEngine is the option you run yourself."
+                        }
+                    }
+                ]
+            }
+        </script>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="container site-header__bar">
+                <a class="site-header__logo" href="/"><img src="/images/emailengine-logo.png" width="80" height="80" alt="EmailEngine" /></a>
+                <nav class="site-header__links">
+                    <a href="https://learn.emailengine.app/">Documentation</a>
+                    <a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a>
+                    <a href="/email-mcp-server">AI agents</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/#compare">Compare</a>
+                    <a href="/support">Support</a>
+                    <a href="https://blog.emailengine.app/">Blog</a>
+                </nav>
+                <a class="btn btn--primary site-header__cta" href="/#downloads">
+                    Download
+                    <svg width="1em" viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                            fill="currentColor"
+                        />
+                    </svg>
+                </a>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+                <label for="nav-toggle" class="nav-burger">Menu</label>
+                <nav class="mobile-menu">
+                    <label for="nav-toggle" class="mobile-menu__backdrop"></label>
+                    <ul class="mobile-menu__panel">
+                        <li><a href="https://learn.emailengine.app/">Documentation</a></li>
+                        <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a></li>
+                        <li><a href="/email-mcp-server">AI agents</a></li>
+                        <li><a href="/pricing">Pricing</a></li>
+                        <li><a href="/#compare">Compare</a></li>
+                        <li><a href="/support">Support</a></li>
+                        <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        <li>
+                            <a href="/#downloads"
+                                >Download
+                                <svg width="13" height="12" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M9.557 7H1a1 1 0 1 1 0-2h8.586L7.007 2.421a1 1 0 0 1 1.414-1.414l4.243 4.243c.203.202.3.47.292.736a.997.997 0 0 1-.292.735L8.42 10.964A1 1 0 1 1 7.007 9.55L9.557 7z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <section class="section page-title">
+            <div class="header-spacer"></div>
+            <div class="container">
+                <h1 class="section-title">A self-hosted alternative to Aurinko</h1>
+                <p class="section-subtitle">
+                    EmailEngine and Aurinko both put Gmail, Microsoft 365 and IMAP mailboxes behind one API, with calendars, contacts and tasks. EmailEngine is
+                    software you run. Aurinko is a service you call, and it adds ready-made CRM sync and scheduling.
+                </p>
+                <p class="cred">Built by the author of <strong>Nodemailer</strong>. More than <strong>250 companies</strong> run EmailEngine in production.</p>
+            </div>
+        </section>
+        <section id="differences" class="section section--tight">
+            <div class="container">
+                <div class="cards">
+                    <div class="card">
+                        <h3 class="card__title">Where it runs</h3>
+                        <p class="card__body">
+                            EmailEngine runs on your servers, so mail and credentials stay in your infrastructure. Aurinko runs in its vendor's cloud and
+                            describes itself as a gateway that does not store client data.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card__title">How much is ready-made</h3>
+                        <p class="card__body">
+                            EmailEngine is an API you build on. Aurinko also sells pre-built sync logic for CRMs, scheduling with booking pages, and add-ons for
+                            Outlook and Gmail.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="card__title">How the bill scales</h3>
+                        <p class="card__body">
+                            Aurinko charges per account each month. EmailEngine Business is <span data-price="local">$1,450 or €1,200</span> a year, however
+                            many mailboxes you connect.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="comparison" class="section">
+            <div class="container">
+                <h2 class="section-title">Side by side</h2>
+                <div class="cmp cmp--stack">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>EmailEngine</th>
+                                <th>Aurinko</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Hosting</th>
+                                <td>Self-hosted on your infrastructure</td>
+                                <td>Managed service in the vendor's cloud</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Mailboxes</th>
+                                <td>Gmail API, Microsoft Graph and any IMAP server</td>
+                                <td>Google, Office 365, Outlook.com, Exchange, Zoho, iCloud, Yahoo and IMAP</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Calendars, contacts and tasks</th>
+                                <td>Yes, through Microsoft Graph, Google and CalDAV/CardDAV</td>
+                                <td>Yes, for Google, Microsoft and Apple calendars</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Scheduling</th>
+                                <td>Free/busy and event APIs, no booking pages</td>
+                                <td>Booking profiles, availability API and a calendar page</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Ready-made CRM sync</th>
+                                <td>No, you build on the API</td>
+                                <td>Yes, as BrightSync, from $2 per user a month</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Google sign-in</th>
+                                <td>Your own Google application</td>
+                                <td>Your own Google application</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Pricing model</th>
+                                <td>
+                                    Free Developer plan; Starter <span data-tier-price="local">$490 / €450</span> a year for 25 accounts per server; Business
+                                    <span data-price="local">$1,450 / €1,200</span> a year, unlimited
+                                </td>
+                                <td>$1 to $2 per account a month, by data volume</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Compliance</th>
+                                <td>Depends on your own environment</td>
+                                <td>Preparing for a SOC 2 Type I examination, according to its site</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Source code</th>
+                                <td>Public, for your security team to read</td>
+                                <td>Closed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="cmp__foot">
+                    Aurinko's side is taken from its website and documentation as read on 28 December 2026. Also comparing
+                    <a href="/nylas-alternative">Nylas</a> or <a href="/unipile-alternative">Unipile</a>?
+                </p>
+                <div class="btn-row btn-row--center">
+                    <a class="btn btn--primary btn--large" href="/#downloads">Download EmailEngine</a><a class="btn btn--large" href="/pricing">See pricing</a>
+                </div>
+            </div>
+        </section>
+        <section id="aurinko-wins" class="section section--flush-top">
+            <div class="container">
+                <h2 class="section-title">Where Aurinko is the stronger choice</h2>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3 class="feature__title">You want CRM sync without building it</h3>
+                        <p class="feature__body">
+                            Aurinko can log email and sync calendars, contacts and tasks into your platform with its own logic. With EmailEngine you write that
+                            part.
+                        </p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">You need booking pages</h3>
+                        <p class="feature__body">Aurinko has booking profiles, shareable links and a calendar page. EmailEngine has no scheduling product.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Nobody can run a server</h3>
+                        <p class="feature__body">A hosted service needs no server, Redis or upgrades from you.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">You connect few accounts</h3>
+                        <p class="feature__body">At $1 to $2 an account, a small number of mailboxes costs less than an EmailEngine plan.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">You need Exchange Web Services</h3>
+                        <p class="feature__body">
+                            Aurinko lists Microsoft Exchange, including service accounts. EmailEngine reaches Exchange servers over IMAP and SMTP only.
+                        </p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">You build add-ons</h3>
+                        <p class="feature__body">Aurinko helps with Outlook and Google Workspace add-ons. EmailEngine does not.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="emailengine-wins" class="section section--ink">
+            <div class="container">
+                <h2 class="section-title">Where EmailEngine is the stronger choice</h2>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3 class="feature__title">Mail stays in your infrastructure</h3>
+                        <p class="feature__body">No vendor sits between you and the mailbox, and we have no access to your instance.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">The bill does not follow growth</h3>
+                        <p class="feature__body">Business costs the same for a hundred mailboxes and for ten thousand.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">More depth in email</h3>
+                        <p class="feature__body">Bounce detection, suppression lists, mail merge, stored templates and delivery tests are built in.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Agents with limits</h3>
+                        <p class="feature__body">
+                            A built-in <a href="/email-mcp-server">MCP server</a> gives AI agents access you can hold to drafts, replies or one mailbox.
+                        </p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Code you can read</h3>
+                        <p class="feature__body">Your security team can review the source and every release.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Works offline</h3>
+                        <p class="feature__body">A perpetual licence is verified on your server, which suits installations at customer sites.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="pricing-math" class="section">
+            <div class="container">
+                <h2 class="section-title">Aurinko pricing vs EmailEngine's plans</h2>
+                <p class="section-subtitle section-subtitle--spaced">
+                    As of December 2026, Aurinko charges $1 to $2 per account a month, depending on how much data the account transfers;
+                    <a href="https://www.aurinko.io/pricing/" rel="nofollow">check the current rates</a>. EmailEngine's price depends on the
+                    <a href="/pricing">plan</a>, plus the server and Redis you run it on.
+                </p>
+                <div class="cmp cmp--fit">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Connected accounts</th>
+                                <th>Aurinko, per year</th>
+                                <th>EmailEngine, per year</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">10</th>
+                                <td>$120 to 240</td>
+                                <td rowspan="2"><span data-tier-price="local">$490</span> on Starter</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">25</th>
+                                <td>$300 to 600</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">100</th>
+                                <td>$1,200 to 2,400</td>
+                                <td rowspan="3"><span data-price="local">$1,450</span> on Business, flat</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">500</th>
+                                <td>$6,000 to 12,000</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">5,000</th>
+                                <td>$60,000 to 120,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="cmp__foot">
+                    With up to 25 accounts, Aurinko usually costs less. Business is the smaller bill from about 60 to 120 accounts, depending on how much data
+                    they transfer. Aurinko also offers custom prices for large volumes. Add your own server and operating time to EmailEngine's column before
+                    you decide.
+                </p>
+            </div>
+        </section>
+        <section id="faq" class="section section--flush-top">
+            <div class="container">
+                <h2 class="section-title section-title--spaced">Questions people comparing them ask</h2>
+                <div class="faq faq--accordion">
+                    <details class="faq-item">
+                        <summary><h3>Is EmailEngine a drop-in replacement for Aurinko?</h3></summary>
+                        <p>
+                            No. The concepts are similar: accounts, messages, calendars, contacts, tasks and webhooks over REST. Endpoints and payloads differ,
+                            so plan a migration. Sync logic, booking pages and add-ons from Aurinko have no equivalent.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Do users have to connect their mailboxes again?</h3></summary>
+                        <p>
+                            Usually yes, through EmailEngine's <a href="https://learn.emailengine.app/docs/accounts/hosted-authentication">sign-in form</a>. If
+                            you use your own Google or Microsoft application and hold the refresh tokens, you can register accounts with them through the API.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Which one is cheaper?</h3></summary>
+                        <p>
+                            Aurinko, for a few dozen accounts. EmailEngine Business is <span data-price="local">$1,450 or €1,200</span> a year for any number,
+                            which is the smaller bill from about 60 to 120 accounts, before your own hosting and operating time.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Does EmailEngine have CRM sync?</h3></summary>
+                        <p>
+                            It has the API for it, not the finished logic. See <a href="/crm-email-integration">email integration for CRMs</a> for what you get
+                            and what you build.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Does Aurinko store my users' mail?</h3></summary>
+                        <p>
+                            Its site describes Aurinko as an API gateway that does not store client data. The mail still passes through its cloud. With
+                            EmailEngine it passes only through your own servers.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>What are other alternatives to Aurinko?</h3></summary>
+                        <p>
+                            Hosted services such as <a href="/nylas-alternative">Nylas</a> and <a href="/unipile-alternative">Unipile</a> keep the managed
+                            model. EmailEngine is the option you run yourself.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section id="next" class="section section--blue section--cta">
+            <div class="container">
+                <div class="cta-titles">
+                    <h2 class="section-title">Compare them with a real mailbox</h2>
+                    <p class="section-subtitle">Start a 14-day trial on your own server and connect one account. No sign-up or credit card required.</p>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn--large plausible-event-name=Trial+Intent plausible-event-location=aurinko" href="/#quickstart"
+                        >Install &amp; start a free trial</a
+                    ><a class="btn btn--large" href="https://learn.emailengine.app/docs/api/emailengine-api">Read the API reference</a>
+                </div>
+            </div>
+            <div class="wave">
+                <svg viewBox="0 0 1695 57" preserveAspectRatio="none">
+                    <path
+                        d="M0 23c135.4 19 289.6 28.5 462.5 28.5C721.9 51.5 936.7 1 1212.2 1 1395.8.9 1556.7 8.3 1695 23v34H0V23z"
+                        fill="#fff"
+                        fill-rule="evenodd"
+                    />
+                </svg>
+            </div>
+        </section>
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-nav">
+                    <div>
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="/#downloads">Download</a></li>
+                            <li><a href="/pricing">Pricing</a></li>
+                            <li><a href="/security">Security</a></li>
+                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="/email-mcp-server">Email MCP server</a></li>
+                            <li><a href="/crm-email-integration">CRM email integration</a></li>
+                            <li><a href="/on-premises-email-api">On-premises email API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Compare</h4>
+                        <ul>
+                            <li><a href="/nylas-alternative">Nylas alternative</a></li>
+                            <li><a href="/unipile-alternative">Unipile alternative</a></li>
+                            <li><a href="/aurinko-alternative">Aurinko alternative</a></li>
+                            <li><a href="/#compare">Hosted email APIs</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Documentation</h4>
+                        <ul>
+                            <li><a href="https://learn.emailengine.app/docs/installation">Installation</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API reference</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/webhooks/overview">Webhooks</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/accounts/oauth2-setup">OAuth2 setup</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/integrations/low-code">Low-code integrations</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/used-by">Who uses our libraries</a></li>
+                            <li><a href="/support">Support</a></li>
+                            <li><a href="https://github.com/postalsys/emailengine">GitHub</a></li>
+                            <li><a href="mailto:info@emailengine.app">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="site-footer__inner">
+                    <div class="site-footer__meta">
+                        <span>© 2021-2026 Postal Systems OÜ</span>
+                        <nav class="site-footer__links">
+                            <a href="https://postalsys.com/tos">Terms of Service</a>
+                            <a href="/privacy-policy">Privacy Policy</a>
+                            <a href="https://emailengine.dev/license.html">EmailEngine License</a>
+                        </nav>
+                    </div>
+                    <ul class="site-footer__social">
+                        <li>
+                            <a href="https://twitter.com/emailengine" target="_blank" rel="noreferrer noopener" aria-label="EmailEngine on X">
+                                <svg width="26" height="26" viewBox="0 0 378 387" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M221.181 174.003L345.147 33H315.771L208.13 155.431L122.159 33H23L153.006 218.137L23 366H52.3775L166.048 236.709L256.841 366H356L221.173 174.003H221.18H221.181ZM180.943 219.768L167.771 201.332L62.9633 54.6399H108.086L192.667 173.026L205.839 191.462L315.785 345.345H270.662L180.943 219.775V219.768Z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/postalsys/emailengine" target="_blank" rel="noreferrer noopener" aria-label="EmailEngine on GitHub">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 496 512">
+                                    <path
+                                        d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

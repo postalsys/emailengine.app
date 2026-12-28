@@ -308,7 +308,7 @@
                         "name": "Does EmailEngine keep a history of messages and webhook deliveries?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "No. EmailEngine keeps live queues in Redis and retries failed webhook deliveries with exponential backoff. By default, it discards jobs once they finish or fail permanently. You can raise the job history limit to inspect failed jobs. For a lasting record, log events in your app as they arrive."
+                            "text": "No. EmailEngine keeps live queues in Redis and retries failed webhook deliveries with exponential backoff. Finished jobs are deleted. Failed ones are kept for 7 days by default, so you can inspect and retry them. For a lasting record, log events in your app as they arrive."
                         }
                     },
                     {
@@ -411,8 +411,8 @@
                 <nav class="site-header__links">
                     <a href="https://learn.emailengine.app/">Documentation</a>
                     <a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a>
-                    <a href="#ai-agents">AI agents</a>
-                    <a href="#pricing">Pricing</a>
+                    <a href="/email-mcp-server">AI agents</a>
+                    <a href="/pricing">Pricing</a>
                     <a href="#compare">Compare</a>
                     <a href="/support">Support</a>
                     <a href="https://blog.emailengine.app/">Blog</a>
@@ -433,8 +433,8 @@
                     <ul class="mobile-menu__panel">
                         <li><a href="https://learn.emailengine.app/">Documentation</a></li>
                         <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a></li>
-                        <li><a href="#ai-agents">AI agents</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="/email-mcp-server">AI agents</a></li>
+                        <li><a href="/pricing">Pricing</a></li>
                         <li><a href="#compare">Compare</a></li>
                         <li><a href="/support">Support</a></li>
                         <li><a href="https://blog.emailengine.app/">Blog</a></li>
@@ -478,7 +478,7 @@
                             </div>
                             <p class="hero-note">Start the free 14-day trial on your own server. No sign-up or credit card.</p>
                             <p class="hero-price">
-                                <a class="plausible-event-name=Pricing+Intent plausible-event-location=Hero" href="#pricing"
+                                <a class="plausible-event-name=Pricing+Intent plausible-event-location=Hero" href="/pricing"
                                     >Free Developer plan. Starter costs <span data-tier-price-monthly="local">$69 or €59</span> a month</a
                                 >. Business includes unlimited mailboxes. Prices exclude VAT.
                             </p>
@@ -562,14 +562,14 @@
                                     <h3>CRM and sales platforms</h3>
                                     <p>
                                         Sync email, meetings and contacts with your CRM. Users can reply from their own address without leaving your app.
-                                        <a href="https://learn.emailengine.app/docs/accounts/hosted-authentication">Connect your users' mailboxes</a>.
+                                        <a href="/crm-email-integration">Email integration for CRMs</a>.
                                     </p>
                                 </div>
                                 <div>
                                     <h3>AI products and agents</h3>
                                     <p>
                                         Let an agent draft replies in a shared mailbox for your team to review and send.
-                                        <a href="#ai-agents">How agent access works</a>.
+                                        <a href="/email-mcp-server">How agent access works</a>.
                                     </p>
                                 </div>
                                 <div>
@@ -583,7 +583,7 @@
                                     <h3>Regulated industries</h3>
                                     <p>
                                         Choose where you process mail and store credentials, and which systems receive webhooks.
-                                        <a href="/security">Review the security architecture</a>.
+                                        <a href="/on-premises-email-api">Keep mail on your own servers</a>.
                                     </p>
                                 </div>
                                 <div>
@@ -728,7 +728,8 @@
                         <div class="feature">
                             <h3 class="feature__title">Webhook routes</h3>
                             <p class="feature__body">
-                                Filter or transform events with JavaScript, then send them to Slack, Discord, Zapier, n8n or your own endpoint.
+                                Filter events and choose what to send without writing code, then deliver them to Slack, Discord, Zapier, n8n or your own
+                                endpoint.
                             </p>
                         </div>
                         <div class="feature">
@@ -921,37 +922,8 @@
                             <a href="https://learn.emailengine.app/docs/mcp/access-control">enable the request log</a>, which is off by default.
                         </p>
                     </div>
-                    <div class="levels levels--four">
-                        <h3 class="levels__title">Managing EmailEngine itself</h3>
-                        <p class="levels__intro">
-                            An MCP client can also look after the server. Ask why a mailbox stopped syncing, and it reads the account's state and connection
-                            log. To add a mailbox, it can create a setup link, so nobody has to type a password into a chat.
-                        </p>
-                        <dl class="levels__list">
-                            <div>
-                                <dt>None</dt>
-                                <dd>No access to management tools.</dd>
-                            </div>
-                            <div>
-                                <dt>Observe</dt>
-                                <dd>Can read accounts, settings, queues and logs without changing them.</dd>
-                            </div>
-                            <div>
-                                <dt>Operate</dt>
-                                <dd>Can also add and reconnect accounts, change settings and retry failed webhooks.</dd>
-                            </div>
-                            <div>
-                                <dt>Administer</dt>
-                                <dd>Can also delete accounts, revoke tokens and manage webhook routes.</dd>
-                            </div>
-                        </dl>
-                        <p class="levels__note">
-                            You grant this separately from email access, but connection logs can show folder names and subjects. No level lets a client create
-                            access tokens or read stored passwords.
-                        </p>
-                    </div>
                     <p class="cmp__foot">
-                        See the <a href="https://learn.emailengine.app/docs/mcp">MCP documentation</a>. For REST integrations, use the
+                        <a href="/email-mcp-server">See everything the email MCP server can do</a>. For REST integrations, use the
                         <a href="https://go.emailengine.app/swagger.json">OpenAPI specification</a> and the
                         <a href="https://learn.emailengine.app/capabilities.json">capabilities manifest</a>.
                     </p>
@@ -1130,7 +1102,7 @@
                         <li><strong>Bulk export</strong> saves a mailbox as compressed NDJSON. Exports are resumable and encrypted at rest.</li>
                         <li><strong>Proxy support</strong> for HTTP and SOCKS, globally or per account, with outbound IP pinning.</li>
                         <li><strong>Error reporting</strong> into your own self-hosted Sentry, configured from the admin UI.</li>
-                        <li><strong>White labelling</strong> rebrands the hosted authentication pages and runs them in seven languages.</li>
+                        <li><strong>White labelling</strong> rebrands the hosted authentication pages and offers them in 16 languages.</li>
                         <li><strong>Authentication audit trail</strong> records admin sign-ins, failed attempts and passkey changes in the application log.</li>
                     </ul>
                     <p class="cmp__foot">
@@ -1227,7 +1199,8 @@
                         </table>
                     </div>
                     <p class="cmp__foot">
-                        Compare EmailEngine with <a href="/nylas-alternative">Nylas</a> or <a href="/unipile-alternative">Unipile</a>. See the
+                        Compare EmailEngine with <a href="/nylas-alternative">Nylas</a>, <a href="/unipile-alternative">Unipile</a> or
+                        <a href="/aurinko-alternative">Aurinko</a>. See the
                         <a href="https://learn.emailengine.app/docs/comparison/emailengine-vs-nylas">feature comparison with Nylas</a> in the documentation.
                     </p>
                 </div>
@@ -1291,11 +1264,8 @@
                                     <span><span data-tier-accounts="developer">5</span> email accounts per server</span>
                                 </li>
                                 <li>1 licence key, tied to one server</li>
-                                <li>1 team member</li>
                                 <li>Answers from the EmailEngine AI assistant</li>
-                                <li>Requires EmailEngine 2.96.0 or newer</li>
                             </ul>
-                            <p class="price-card__fine">Developer plan keys run one worker of each kind.</p>
                             <div class="btn-row">
                                 <a
                                     class="btn btn--large plausible-event-name=Developer+Plan"
@@ -1324,10 +1294,7 @@
                                     <span><span data-tier-accounts="starter">25</span> email accounts per server</span>
                                 </li>
                                 <li>Up to 6 licence keys, each tied to one server</li>
-                                <li>3 team members</li>
                                 <li>Email support</li>
-                                <li>All updates while your subscription is active</li>
-                                <li>Requires EmailEngine 2.96.0 or newer</li>
                             </ul>
                             <div class="btn-row">
                                 <a
@@ -1348,18 +1315,12 @@
                                 <span class="price-card__figure"><span data-price="usd">$1,450</span><span data-price="eur">€1,200</span></span>
                                 <span class="price-card__period">/ year</span>
                             </p>
-                            <p class="price-card__monthly">
-                                or <span data-price-monthly="usd">$199</span><span data-price-monthly="eur">€169</span> / month
-                                <span class="price-card__monthly-note">(EmailEngine 2.88.0 or newer)</span>
-                            </p>
+                            <p class="price-card__monthly">or <span data-price-monthly="usd">$199</span><span data-price-monthly="eur">€169</span> / month</p>
                             <p class="price-card__note">Prices exclude VAT.</p>
                             <ul class="price-list">
                                 <li>Unlimited email accounts</li>
                                 <li>Unlimited servers and licence keys, for production, staging and development</li>
-                                <li>14 team members</li>
                                 <li>Email support from the developer</li>
-                                <li>All updates while your subscription is active</li>
-                                <li>Your customers need no separate licence when you manage the instances</li>
                             </ul>
                             <div class="btn-row">
                                 <a
@@ -1371,31 +1332,13 @@
                                 >
                             </div>
                         </div>
-                        <div class="price-card price-card--enterprise">
-                            <h3 class="price-card__title">Enterprise</h3>
-                            <p class="price-card__note">
-                                Enterprise offers the same features and support as Business on different payment terms. A perpetual licence avoids renewals on
-                                customer hardware.
-                            </p>
-                            <ul class="price-list">
-                                <li>One-time payment for a perpetual licence</li>
-                                <li>Offline verification of perpetual licence keys</li>
-                                <li>Payment by invoice or wire transfer</li>
-                                <li>Net payment terms</li>
-                                <li>Custom contract and licence terms</li>
-                            </ul>
-                            <div class="btn-row">
-                                <a
-                                    class="btn btn--large plausible-event-name=Enterprise+Contact"
-                                    href="mailto:info@emailengine.app?subject=Enterprise%20licensing"
-                                    >Contact us</a
-                                >
-                            </div>
-                        </div>
+                    </div>
+
+                    <div class="btn-row btn-row--center">
+                        <a class="btn btn--large plausible-event-name=Pricing+Intent plausible-event-location=cards" href="/pricing">Compare plans in detail</a>
                     </div>
                     <p class="cmp__foot pricing__foot">
-                        If you exceed your plan's limit, EmailEngine keeps the oldest accounts in sync and pauses the rest without deleting them.
-                        <a href="#downloads">Download EmailEngine</a> and start a free 14-day trial from the dashboard.
+                        Need a perpetual licence, an invoice or custom terms? <a href="/pricing#enterprise">See Enterprise</a>.
                     </p>
                 </div>
             </section>
@@ -1510,9 +1453,9 @@ docker compose up -d</code></pre>
                         <details class="faq-item">
                             <summary><h3>Does EmailEngine keep a history of messages and webhook deliveries?</h3></summary>
                             <p>
-                                No. EmailEngine keeps live queues in Redis and retries failed webhook deliveries with exponential backoff. By default, it
-                                discards jobs once they finish or fail permanently. You can raise the job history limit to inspect failed jobs. For a lasting
-                                record, log events in your app as they arrive.
+                                No. EmailEngine keeps live queues in Redis and retries failed webhook deliveries with exponential backoff. Finished jobs are
+                                deleted. Failed ones are kept for 7 days by default, so you can inspect and retry them. For a lasting record, log events in your
+                                app as they arrive.
                             </p>
                         </details>
                         <details class="faq-item">
@@ -1680,12 +1623,26 @@ docker compose up -d</code></pre>
                         <h4>Product</h4>
                         <ul>
                             <li><a href="#downloads">Download</a></li>
-                            <li><a href="#pricing">Pricing</a></li>
-                            <li><a href="#compare">Compare</a></li>
+                            <li><a href="/pricing">Pricing</a></li>
                             <li><a href="/security">Security</a></li>
+                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="/email-mcp-server">Email MCP server</a></li>
+                            <li><a href="/crm-email-integration">CRM email integration</a></li>
+                            <li><a href="/on-premises-email-api">On-premises email API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Compare</h4>
+                        <ul>
                             <li><a href="/nylas-alternative">Nylas alternative</a></li>
                             <li><a href="/unipile-alternative">Unipile alternative</a></li>
-                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                            <li><a href="/aurinko-alternative">Aurinko alternative</a></li>
+                            <li><a href="#compare">Hosted email APIs</a></li>
                         </ul>
                     </div>
                     <div>
@@ -1695,14 +1652,6 @@ docker compose up -d</code></pre>
                             <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API reference</a></li>
                             <li><a href="https://learn.emailengine.app/docs/webhooks/overview">Webhooks</a></li>
                             <li><a href="https://learn.emailengine.app/docs/accounts/oauth2-setup">OAuth2 setup</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4>Guides</h4>
-                        <ul>
-                            <li><a href="https://learn.emailengine.app/docs/accounts/gmail/gmail-imap">Gmail</a></li>
-                            <li><a href="https://learn.emailengine.app/docs/accounts/microsoft-365/outlook-365">Microsoft 365</a></li>
-                            <li><a href="https://learn.emailengine.app/docs/sending/basic-sending">Sending mail</a></li>
                             <li><a href="https://learn.emailengine.app/docs/integrations/low-code">Low-code integrations</a></li>
                         </ul>
                     </div>

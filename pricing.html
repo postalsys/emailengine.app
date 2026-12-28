@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+        <title>EmailEngine Pricing: Free Developer Plan, Starter and Business</title>
+        <meta
+            name="description"
+            content="Development and testing are free. Starter costs $490 a year for 25 email accounts per server, Business $1,450 with no mailbox limit. No charge per message."
+        />
+        <meta name="robots" content="max-image-preview:large" />
+
+        <link rel="canonical" href="https://emailengine.app/pricing" />
+        <link rel="icon" href="/images/emailengine-logo.png" />
+        <link rel="apple-touch-icon" href="/images/emailengine-logo.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="EmailEngine" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:url" content="https://emailengine.app/pricing" />
+        <meta property="og:title" content="EmailEngine Pricing: Free Developer Plan, Starter and Business" />
+        <meta
+            property="og:description"
+            content="Development and testing are free. Starter costs $490 a year for 25 email accounts per server, Business $1,450 with no mailbox limit. No charge per message."
+        />
+        <meta property="og:image" content="https://emailengine.app/images/og-cover.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@emailengine" />
+        <meta name="twitter:title" content="EmailEngine Pricing: Free Developer Plan, Starter and Business" />
+        <meta
+            name="twitter:description"
+            content="Development and testing are free. Starter costs $490 a year for 25 email accounts per server, Business $1,450 with no mailbox limit. No charge per message."
+        />
+        <meta name="twitter:image" content="https://emailengine.app/images/og-cover.png" />
+
+        <link rel="stylesheet" href="/css/styles.css" />
+        <link rel="stylesheet" href="/css/fonts.css" />
+
+        <script defer data-domain="emailengine.app" data-api="https://a.emailengine.app/e" src="https://a.emailengine.app/pv.js"></script>
+
+        <link rel="preload" href="https://postalsys.com/region.js" as="script" />
+        <script>
+            (function () {
+                var KEY = 'psysRegion';
+                var fill = function (attr, fmt, currency, root) {
+                    if (!fmt || typeof fmt.usd !== 'string' || typeof fmt.eur !== 'string') {
+                        return false;
+                    }
+                    var spans = (root || document).querySelectorAll('[' + attr + ']');
+                    for (var i = 0; i < spans.length; i++) {
+                        var key = spans[i].getAttribute(attr);
+                        var text = fmt[key === 'local' ? currency : key];
+                        if (typeof text === 'string') {
+                            spans[i].textContent = text;
+                        }
+                    }
+                    return true;
+                };
+                var tiers = function (data, currency) {
+                    var t = data.tiers && typeof data.tiers === 'object' ? data.tiers : {};
+                    var names = ['developer', 'starter'];
+                    for (var i = 0; i < names.length; i++) {
+                        var tier = t[names[i]];
+                        if (!tier || typeof tier.accounts !== 'number' || tier.accounts <= 0 || tier.accounts % 1 !== 0) {
+                            continue;
+                        }
+                        var spans = document.querySelectorAll('[data-tier-accounts="' + names[i] + '"]');
+                        for (var j = 0; j < spans.length; j++) {
+                            spans[j].textContent = String(tier.accounts);
+                        }
+                    }
+                    var st = t.starter && typeof t.starter === 'object' ? t.starter : {};
+                    fill('data-tier-price', st.formatted, currency);
+                    fill('data-tier-price-monthly', st.monthly && st.monthly.formatted, currency);
+                };
+                var applyPrices = function (data) {
+                    var currency = data.currency === 'eur' ? 'eur' : 'usd';
+                    fill('data-price', data.formatted, currency);
+                    fill('data-price-monthly', data.monthly && data.monthly.formatted, currency);
+                    tiers(data, currency);
+                };
+                var apply = function (data) {
+                    if (!data || typeof data !== 'object') {
+                        return;
+                    }
+                    document.documentElement.classList.toggle('currency-eur', data.currency === 'eur');
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', function () {
+                            applyPrices(data);
+                        });
+                    } else {
+                        applyPrices(data);
+                    }
+                };
+                try {
+                    var cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+                    if (cached && Date.now() - cached.ts < 7 * 864e5) {
+                        apply(cached.data);
+                    }
+                } catch (err) {
+                    /* corrupt cache: behave like a first visit */
+                }
+                var s = document.createElement('script');
+                s.src = 'https://postalsys.com/region.js';
+                s.onload = function () {
+                    var data = window.PSYS_REGION;
+                    if (!data) {
+                        return;
+                    }
+                    apply(data);
+                    try {
+                        localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), data: data }));
+                    } catch (err) {
+                        /* storage full or denied */
+                    }
+                };
+                document.head.appendChild(s);
+            })();
+        </script>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": "https://emailengine.app/pricing",
+                "url": "https://emailengine.app/pricing",
+                "name": "EmailEngine Pricing: Free Developer Plan, Starter and Business",
+                "description": "Development and testing are free. Starter costs $490 a year for 25 email accounts per server, Business $1,450 with no mailbox limit. No charge per message.",
+                "isPartOf": { "@id": "https://emailengine.app/#website" },
+                "about": { "@id": "https://emailengine.app/#software" },
+                "publisher": { "@id": "https://emailengine.app/#organization" },
+                "breadcrumb": {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "EmailEngine", "item": "https://emailengine.app/" },
+                        { "@type": "ListItem", "position": 2, "name": "EmailEngine Pricing", "item": "https://emailengine.app/pricing" }
+                    ]
+                }
+            }
+        </script>
+        <script type="application/ld+json" data-generated="faq">
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": "https://emailengine.app/pricing#faq",
+                "isPartOf": {
+                    "@id": "https://emailengine.app/#website"
+                },
+                "about": {
+                    "@id": "https://emailengine.app/#software"
+                },
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "How much does EmailEngine cost?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Starter is $490 or €450 a year for up to 25 email accounts per server. Business is $1,450 or €1,200 a year for unlimited accounts and servers. Both can be paid by the month. Development and testing are free on the Developer plan. Prices exclude VAT."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is there a free plan?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. The Developer plan is free with no time limit, for development and testing. It covers 5 email accounts on one server and is not for production use."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Do my customers need their own licence?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No, if you manage the EmailEngine instances yourself. Your customers may not run their own instances or build their own services on top of EmailEngine."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is staging covered?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. Business covers production, staging and development on any number of servers. On Starter, each server uses one of your 6 licence keys."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I switch plans later?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "You can move to a larger plan at any time, and the unused part of the current period is credited. To move to a smaller plan, cancel and subscribe again when the paid period ends."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How do I pay, and is VAT added?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "By card or SEPA direct debit, in EUR or USD. Invoices and wire transfer are available on Enterprise terms. VAT is added for customers in Estonia and for EU customers without a valid VAT number."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Can I get a refund?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Payments are not refunded. Test everything first with the 14-day trial or the free Developer plan."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How does this compare with paying per mailbox?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "See the worked examples for Nylas, Unipile and Aurinko, including where they cost less."
+                        }
+                    }
+                ]
+            }
+        </script>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="container site-header__bar">
+                <a class="site-header__logo" href="/"><img src="/images/emailengine-logo.png" width="80" height="80" alt="EmailEngine" /></a>
+                <nav class="site-header__links">
+                    <a href="https://learn.emailengine.app/">Documentation</a>
+                    <a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a>
+                    <a href="/email-mcp-server">AI agents</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/#compare">Compare</a>
+                    <a href="/support">Support</a>
+                    <a href="https://blog.emailengine.app/">Blog</a>
+                </nav>
+                <a class="btn btn--primary site-header__cta" href="/#downloads">
+                    Download
+                    <svg width="1em" viewBox="0 0 15 12" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M9.6 7H1a1 1 0 1 1 0-2h8.6L7 2.4A1 1 0 0 1 8.4 1l4.3 4.2c.2.3.3.5.3.8 0 .3-.1.5-.3.7L8.4 11A1 1 0 1 1 7 9.5L9.6 7z"
+                            fill="currentColor"
+                        />
+                    </svg>
+                </a>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+                <label for="nav-toggle" class="nav-burger">Menu</label>
+                <nav class="mobile-menu">
+                    <label for="nav-toggle" class="mobile-menu__backdrop"></label>
+                    <ul class="mobile-menu__panel">
+                        <li><a href="https://learn.emailengine.app/">Documentation</a></li>
+                        <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API Reference</a></li>
+                        <li><a href="/email-mcp-server">AI agents</a></li>
+                        <li><a href="/pricing">Pricing</a></li>
+                        <li><a href="/#compare">Compare</a></li>
+                        <li><a href="/support">Support</a></li>
+                        <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        <li>
+                            <a href="/#downloads"
+                                >Download
+                                <svg width="13" height="12" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M9.557 7H1a1 1 0 1 1 0-2h8.586L7.007 2.421a1 1 0 0 1 1.414-1.414l4.243 4.243c.203.202.3.47.292.736a.997.997 0 0 1-.292.735L8.42 10.964A1 1 0 1 1 7.007 9.55L9.557 7z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <section class="section page-title">
+            <div class="header-spacer"></div>
+            <div class="container">
+                <h1 class="section-title">EmailEngine pricing</h1>
+                <p class="section-subtitle pricing__lead">
+                    Development and testing are free. For production, choose a plan by the number of mailboxes per server. There is no charge per message or API
+                    call.
+                </p>
+                <div class="pricing">
+                    <div class="price-card">
+                        <div class="price-card__head">
+                            <h3 class="price-card__title">Developer plan</h3>
+                            <p class="price-card__tagline">For your team's development and testing</p>
+                        </div>
+                        <p class="price-card__amount"><span class="price-card__figure">Free</span></p>
+                        <p class="price-card__monthly">No time limit</p>
+                        <p class="price-card__note">Not for production use.</p>
+                        <ul class="price-list">
+                            <li>
+                                <span><span data-tier-accounts="developer">5</span> email accounts per server</span>
+                            </li>
+                            <li>1 licence key, tied to one server</li>
+                            <li>Answers from the EmailEngine AI assistant</li>
+                        </ul>
+                        <div class="btn-row">
+                            <a
+                                class="btn btn--large plausible-event-name=Developer+Plan"
+                                href="https://postalsys.com/developer"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Get the Developer plan</a
+                            >
+                        </div>
+                    </div>
+                    <div class="price-card">
+                        <div class="price-card__head">
+                            <h3 class="price-card__title">Starter</h3>
+                            <p class="price-card__tagline">For smaller production deployments</p>
+                        </div>
+                        <p class="price-card__amount">
+                            <span class="price-card__figure"><span data-tier-price="usd">$490</span><span data-tier-price="eur">€450</span></span>
+                            <span class="price-card__period">/ year</span>
+                        </p>
+                        <p class="price-card__monthly">
+                            or <span data-tier-price-monthly="usd">$69</span><span data-tier-price-monthly="eur">€59</span> / month
+                        </p>
+                        <p class="price-card__note">Prices exclude VAT.</p>
+                        <ul class="price-list">
+                            <li>
+                                <span><span data-tier-accounts="starter">25</span> email accounts per server</span>
+                            </li>
+                            <li>Up to 6 licence keys, each tied to one server</li>
+                            <li>Email support</li>
+                        </ul>
+                        <div class="btn-row">
+                            <a
+                                class="btn btn--large plausible-event-name=Get+Licence plausible-event-tier=Starter"
+                                href="https://postalsys.com/plans"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Get a Starter licence</a
+                            >
+                        </div>
+                    </div>
+                    <div class="price-card price-card--accent">
+                        <div class="price-card__head">
+                            <h3 class="price-card__title">Business</h3>
+                            <p class="price-card__tagline">For production at any scale</p>
+                        </div>
+                        <p class="price-card__amount">
+                            <span class="price-card__figure"><span data-price="usd">$1,450</span><span data-price="eur">€1,200</span></span>
+                            <span class="price-card__period">/ year</span>
+                        </p>
+                        <p class="price-card__monthly">or <span data-price-monthly="usd">$199</span><span data-price-monthly="eur">€169</span> / month</p>
+                        <p class="price-card__note">Prices exclude VAT.</p>
+                        <ul class="price-list">
+                            <li>Unlimited email accounts</li>
+                            <li>Unlimited servers and licence keys, for production, staging and development</li>
+                            <li>Email support from the developer</li>
+                        </ul>
+                        <div class="btn-row">
+                            <a
+                                class="btn btn--primary btn--large plausible-event-name=Get+Licence"
+                                href="https://postalsys.com/plans"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >Get a Business licence</a
+                            >
+                        </div>
+                    </div>
+                    <div id="enterprise" class="price-card price-card--enterprise">
+                        <h3 class="price-card__title">Enterprise</h3>
+                        <p class="price-card__note">
+                            Enterprise offers the same features and support as Business on different payment terms. A perpetual licence avoids renewals on
+                            customer hardware.
+                        </p>
+                        <ul class="price-list">
+                            <li>One-time payment for a perpetual licence</li>
+                            <li>Offline verification of perpetual licence keys</li>
+                            <li>Payment by invoice or wire transfer</li>
+                            <li>Net payment terms</li>
+                            <li>Custom contract and licence terms</li>
+                        </ul>
+                        <div class="btn-row">
+                            <a class="btn btn--large plausible-event-name=Enterprise+Contact" href="mailto:info@emailengine.app?subject=Enterprise%20licensing"
+                                >Contact us</a
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <p class="cmp__foot pricing__foot">
+                    Every plan runs the same EmailEngine. You also need <a href="https://learn.emailengine.app/docs/installation">a server and Redis</a>, which
+                    you run yourself.
+                </p>
+            </div>
+        </section>
+        <section id="compare-plans" class="section section--flush-top">
+            <div class="container">
+                <h2 class="section-title">Compare the plans</h2>
+                <div class="cmp cmp--plans">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Developer plan</th>
+                                <th>Starter</th>
+                                <th>Business</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Use</th>
+                                <td>Development and testing</td>
+                                <td>Production</td>
+                                <td>Production</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Email accounts</th>
+                                <td><span data-tier-accounts="developer">5</span> per server</td>
+                                <td><span data-tier-accounts="starter">25</span> per server</td>
+                                <td>Unlimited</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Servers</th>
+                                <td>1</td>
+                                <td>Up to 6, one per licence key</td>
+                                <td>Unlimited</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Team members</th>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>14</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Support</th>
+                                <td>AI assistant</td>
+                                <td>Email</td>
+                                <td>Email, from the developer</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Features and updates</th>
+                                <td>All</td>
+                                <td>All</td>
+                                <td>All</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Workers</th>
+                                <td>One of each kind</td>
+                                <td>Any number</td>
+                                <td>Any number</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Usage report</th>
+                                <td>Always sent</td>
+                                <td>Always sent</td>
+                                <td>Can be switched off</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Error reports to us</th>
+                                <td>Always sent, scrubbed</td>
+                                <td>Only if you switch them on</td>
+                                <td>Only if you switch them on</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">EmailEngine version</th>
+                                <td>2.96.0 or newer</td>
+                                <td>2.96.0 or newer</td>
+                                <td>Any; monthly keys need 2.88.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="cmp__foot">
+                    The usage report lists enabled features and rough size ranges. It never contains email content, addresses or credentials.
+                    <a href="https://learn.emailengine.app/docs/licensing#what-a-licensed-instance-sends-home">See everything a licence sends</a>.
+                </p>
+            </div>
+        </section>
+        <section id="licence-rules" class="section section--ink">
+            <div class="container">
+                <h2 class="section-title">If a licence ends or you reach a limit</h2>
+                <p class="section-subtitle">EmailEngine never deletes accounts or data because of a licence.</p>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3 class="feature__title">Your trial ends</h3>
+                        <p class="feature__body">Syncing, sending and webhooks pause after 14 days. Add a licence key and they resume without a restart.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">You pass the account limit</h3>
+                        <p class="feature__body">
+                            The oldest accounts keep syncing and the rest are paused. Move to Business and use a Business key to lift the limit.
+                        </p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">A yearly payment fails</h3>
+                        <p class="feature__body">EmailEngine keeps running for 28 days after the renewal date. On a monthly plan it is 7 days.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Our licence server is unreachable</h3>
+                        <p class="feature__body">Business keeps running. Developer plan and Starter keys pause after 14 days without a successful check.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">You cancel</h3>
+                        <p class="feature__body">The licence works until the end of the period you paid for. Then EmailEngine pauses and keeps your data.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">You need no online checks</h3>
+                        <p class="feature__body">
+                            A perpetual licence is verified offline and never contacts us. It is a one-time payment on Enterprise terms.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="faq" class="section">
+            <div class="container">
+                <h2 class="section-title section-title--spaced">Pricing questions</h2>
+                <div class="faq faq--accordion">
+                    <details class="faq-item">
+                        <summary><h3>How much does EmailEngine cost?</h3></summary>
+                        <p>
+                            Starter is <span data-tier-price="local">$490 or €450</span> a year for up to 25 email accounts per server. Business is
+                            <span data-price="local">$1,450 or €1,200</span> a year for unlimited accounts and servers. Both can be paid by the month.
+                            Development and testing are free on the Developer plan. Prices exclude VAT.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Is there a free plan?</h3></summary>
+                        <p>
+                            Yes. The Developer plan is free with no time limit, for development and testing. It covers 5 email accounts on one server and is not
+                            for production use.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Do my customers need their own licence?</h3></summary>
+                        <p>
+                            No, if you manage the EmailEngine instances yourself. Your customers may not run their own instances or build their own services on
+                            top of EmailEngine.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Is staging covered?</h3></summary>
+                        <p>
+                            Yes. Business covers production, staging and development on any number of servers. On Starter, each server uses one of your 6
+                            licence keys.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Can I switch plans later?</h3></summary>
+                        <p>
+                            You can move to a larger plan at any time, and the unused part of the current period is credited. To move to a smaller plan, cancel
+                            and subscribe again when the paid period ends.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>How do I pay, and is VAT added?</h3></summary>
+                        <p>
+                            By card or SEPA direct debit, in EUR or USD. Invoices and wire transfer are available on Enterprise terms. VAT is added for
+                            customers in Estonia and for EU customers without a valid VAT number.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>Can I get a refund?</h3></summary>
+                        <p>Payments are not refunded. Test everything first with the 14-day trial or the free Developer plan.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary><h3>How does this compare with paying per mailbox?</h3></summary>
+                        <p>
+                            See the worked examples for <a href="/nylas-alternative">Nylas</a>, <a href="/unipile-alternative">Unipile</a> and
+                            <a href="/aurinko-alternative">Aurinko</a>, including where they cost less.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section id="next" class="section section--blue section--cta">
+            <div class="container">
+                <div class="cta-titles">
+                    <h2 class="section-title">Try it before you choose</h2>
+                    <p class="section-subtitle">
+                        Install EmailEngine on your own server and start a 14-day trial from the dashboard. No sign-up or credit card required.
+                    </p>
+                </div>
+                <div class="btn-row">
+                    <a class="btn btn--large plausible-event-name=Trial+Intent plausible-event-location=pricing" href="/#quickstart"
+                        >Install &amp; start a free trial</a
+                    ><a
+                        class="btn btn--large plausible-event-name=Developer+Plan"
+                        href="https://postalsys.com/developer"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Get the Developer plan</a
+                    >
+                </div>
+            </div>
+            <div class="wave">
+                <svg viewBox="0 0 1695 57" preserveAspectRatio="none">
+                    <path
+                        d="M0 23c135.4 19 289.6 28.5 462.5 28.5C721.9 51.5 936.7 1 1212.2 1 1395.8.9 1556.7 8.3 1695 23v34H0V23z"
+                        fill="#fff"
+                        fill-rule="evenodd"
+                    />
+                </svg>
+            </div>
+        </section>
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-nav">
+                    <div>
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="/#downloads">Download</a></li>
+                            <li><a href="/pricing">Pricing</a></li>
+                            <li><a href="/security">Security</a></li>
+                            <li><a href="https://blog.emailengine.app/">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="/email-mcp-server">Email MCP server</a></li>
+                            <li><a href="/crm-email-integration">CRM email integration</a></li>
+                            <li><a href="/on-premises-email-api">On-premises email API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Compare</h4>
+                        <ul>
+                            <li><a href="/nylas-alternative">Nylas alternative</a></li>
+                            <li><a href="/unipile-alternative">Unipile alternative</a></li>
+                            <li><a href="/aurinko-alternative">Aurinko alternative</a></li>
+                            <li><a href="/#compare">Hosted email APIs</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Documentation</h4>
+                        <ul>
+                            <li><a href="https://learn.emailengine.app/docs/installation">Installation</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/api/emailengine-api">API reference</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/webhooks/overview">Webhooks</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/accounts/oauth2-setup">OAuth2 setup</a></li>
+                            <li><a href="https://learn.emailengine.app/docs/integrations/low-code">Low-code integrations</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/used-by">Who uses our libraries</a></li>
+                            <li><a href="/support">Support</a></li>
+                            <li><a href="https://github.com/postalsys/emailengine">GitHub</a></li>
+                            <li><a href="mailto:info@emailengine.app">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="site-footer__inner">
+                    <div class="site-footer__meta">
+                        <span>© 2021-2026 Postal Systems OÜ</span>
+                        <nav class="site-footer__links">
+                            <a href="https://postalsys.com/tos">Terms of Service</a>
+                            <a href="/privacy-policy">Privacy Policy</a>
+                            <a href="https://emailengine.dev/license.html">EmailEngine License</a>
+                        </nav>
+                    </div>
+                    <ul class="site-footer__social">
+                        <li>
+                            <a href="https://twitter.com/emailengine" target="_blank" rel="noreferrer noopener" aria-label="EmailEngine on X">
+                                <svg width="26" height="26" viewBox="0 0 378 387" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M221.181 174.003L345.147 33H315.771L208.13 155.431L122.159 33H23L153.006 218.137L23 366H52.3775L166.048 236.709L256.841 366H356L221.173 174.003H221.18H221.181ZM180.943 219.768L167.771 201.332L62.9633 54.6399H108.086L192.667 173.026L205.839 191.462L315.785 345.345H270.662L180.943 219.775V219.768Z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/postalsys/emailengine" target="_blank" rel="noreferrer noopener" aria-label="EmailEngine on GitHub">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 496 512">
+                                    <path
+                                        d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
