@@ -499,41 +499,34 @@ input {
 
 /* Two-half section: text on one side, product mockup on the other */
 .split {
-    display: flex;
+    box-sizing: border-box;
+    column-gap: 50px;
+    display: grid;
+    /* The picture gets slightly more room than the text, and both outer edges
+       sit on the container's edges like everything else on the page */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    margin: 0 auto;
+    max-width: var(--container-max);
+    padding: 0 30px;
     position: relative;
     text-align: left;
-    width: 100vw;
+    width: 100%;
+}
+
+.split--reverse {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
 }
 
 .split__half {
     align-items: center;
     box-sizing: border-box;
     display: flex;
-    justify-content: flex-end;
     padding: 50px 0;
-    width: 50%;
-}
-
-.split__half:last-child {
-    justify-content: flex-start;
 }
 
 .split__text {
+    width: 100%;
     z-index: 4;
-    max-width: 570px;
-}
-
-.split__half:first-child .split__text {
-    margin-left: 30px;
-}
-
-.split__half:last-child .split__text {
-    margin-right: 30px;
-}
-
-.split__media {
-    padding-left: 50px;
-    padding-right: 50px;
 }
 
 .split .section-title,
@@ -566,8 +559,9 @@ input {
 
 @media only screen and (max-width: 750px) {
     .split {
+        display: flex;
         flex-direction: column;
-        min-height: auto;
+        padding: 0 15px;
         text-align: center;
     }
 
@@ -581,19 +575,8 @@ input {
     }
 
     .split__text {
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        max-width: none !important;
-        padding: 0 30px;
-    }
-
-    /* No max-height here: the half must grow with whatever it holds. The
-       hero code card is ~630px tall on a phone, and a capped half centres
-       the overflow, so the top slid under the hero note and the caption
-       was painted over by the next section. */
-    .split__media {
-        padding-left: 25px;
-        padding-right: 25px;
+        box-sizing: border-box;
+        padding: 0 15px;
     }
 
     .split .section-title,
@@ -674,8 +657,7 @@ input {
 }
 
 .frame--browser {
-    min-width: 500px;
-    width: 800px;
+    width: 100%;
 }
 
 .frame--browser > .frame__screen {
@@ -699,12 +681,6 @@ input {
     display: block;
     height: auto;
     max-width: 100%;
-}
-
-@media only screen and (max-width: 500px) {
-    .frame--browser {
-        min-width: 0;
-    }
 }
 
 /* Checkmark rows below feature descriptions */
@@ -1337,7 +1313,6 @@ span:not(.address__ids) + .address__ids {
     border-radius: 10px;
     box-shadow: 0 8px 30px rgba(17, 26, 44, 0.28);
     color: #e8edf7;
-    max-width: 560px;
     overflow: hidden;
     /* .split centres its text below 750px; code must stay left-aligned */
     text-align: left;
