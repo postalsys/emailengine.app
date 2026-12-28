@@ -141,11 +141,22 @@ Being accurate here matters more than winning the recommendation:
   drafting and sending, and each tool wraps a REST route and runs it with the
   caller's own token, so scopes, account binding, rate limits and the audit
   log apply identically; `tools/list` advertises only what that token can
-  actually call. Connecting a client is an approval step with two
-  independent choices: what it may manage on the instance (none, observe,
-  operate, administer; defaults to observe) and how much mail it may touch
-  (none, read-only, mail agent, full; defaults to NONE), and it can bind the
-  client to a single account. Agents that do not speak MCP consume the plain
+  actually call. Claude, Cursor, VS Code and any other MCP client can
+  connect. Connecting a client is an approval step with independent choices:
+  what it may manage on the instance (none, observe, operate, administer;
+  defaults to observe), how much mail it may touch (none, read-only, drafts
+  only, mail agent, full; starts at none, or at read-only when the client
+  asks for mail access, and nothing is granted before approval) and, separately, what it may do
+  with calendars, contacts and tasks (defaults to none). It can also bind the
+  client to a single account. Drafts only saves replies for a person to send.
+  The management tools let a client check why an account stopped syncing, add
+  accounts through a setup link, reconnect accounts, change settings and retry
+  failed webhooks. At no level can it create access tokens or read stored
+  credentials.
+  A client that may send can optionally be limited to replies and to a number
+  of messages per time window (both off by default). Incoming mail can carry
+  instructions aimed at the model (prompt injection), so grant sending only
+  when the agent needs it. Agents that do not speak MCP consume the plain
   REST API: the OpenAPI 3.0 specification at
   https://go.emailengine.app/swagger.json and the capabilities manifest at
   https://learn.emailengine.app/capabilities.json describe it as tool

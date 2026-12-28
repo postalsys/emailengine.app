@@ -162,6 +162,7 @@ input {
     line-height: 1.3em;
     margin: 0;
     text-align: center;
+    text-wrap: balance;
 }
 
 .section-title--spaced {
@@ -173,6 +174,19 @@ input {
     font-weight: 400;
     margin: 0;
     text-align: center;
+    text-wrap: pretty;
+}
+
+/* A centred intro line reads badly at the full container width */
+.container > .section-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 46em;
+    text-wrap: balance;
+}
+
+.section-title + .section-subtitle {
+    margin-top: 10px;
 }
 
 .section-subtitle--spaced {
@@ -340,7 +354,7 @@ input {
     white-space: nowrap;
 }
 
-@media only screen and (max-width: 900px) {
+@media only screen and (max-width: 1150px) {
     .site-header__links > a {
         padding: 0 10px;
     }
@@ -527,6 +541,10 @@ input {
     text-align: left;
 }
 
+.split .section-subtitle {
+    font-size: 1.35em;
+}
+
 .hero-title {
     font-family: var(--font-title);
     font-size: 3.1em;
@@ -534,6 +552,7 @@ input {
     line-height: 1.2;
     margin: 0 0 17px;
     max-width: 620px;
+    text-wrap: balance;
 }
 
 .hero-subtitle {
@@ -542,6 +561,7 @@ input {
     font-weight: 400;
     margin: 0;
     max-width: 540px;
+    text-wrap: pretty;
 }
 
 @media only screen and (max-width: 750px) {
@@ -585,6 +605,32 @@ input {
 
     .hero-subtitle {
         margin: 0 auto;
+    }
+
+    /* Stacked halves are one block, so the gap between them is half of it */
+    .split__half:first-child {
+        padding-bottom: 20px;
+    }
+
+    .split__half:last-child {
+        padding-top: 20px;
+    }
+
+    .split--reverse .split__half:first-child {
+        padding-bottom: 50px;
+        padding-top: 20px;
+    }
+
+    .split--reverse .split__half:last-child {
+        padding-bottom: 20px;
+        padding-top: 50px;
+    }
+}
+
+@media only screen and (max-width: 700px) {
+    .section-subtitle,
+    .split .section-subtitle {
+        font-size: 1.25em;
     }
 }
 
@@ -830,6 +876,13 @@ input {
     text-align: left;
 }
 
+.docs-cols__lead {
+    color: var(--color-muted);
+    font-size: 1.2em;
+    margin: 12px 0 0;
+    text-wrap: pretty;
+}
+
 .docs-cols__body {
     min-width: 0;
     width: 100%;
@@ -845,8 +898,13 @@ input {
         width: 100%;
     }
 
-    .docs-cols__title .section-title {
+    .docs-cols__title .section-title,
+    .docs-cols__lead {
         text-align: center;
+    }
+
+    .docs-cols__lead {
+        margin-bottom: 30px;
     }
 }
 
@@ -1157,6 +1215,7 @@ span:not(.address__ids) + .address__ids {
 }
 
 .hero-note {
+    text-wrap: balance;
     color: var(--color-muted);
     font-size: 1.02em;
     margin: 16px 0 0;
@@ -1172,6 +1231,7 @@ span:not(.address__ids) + .address__ids {
 .hero-price {
     font-size: 1.02em;
     margin: 12px 0 0;
+    text-wrap: pretty;
 }
 
 .frame__screen picture {
@@ -1198,6 +1258,8 @@ span:not(.address__ids) + .address__ids {
 
 .faq--accordion summary {
     cursor: pointer;
+    padding-left: 15px;
+    text-indent: -15px;
 }
 
 .faq--accordion summary h3 {
@@ -1334,6 +1396,21 @@ span:not(.address__ids) + .address__ids {
     color: rgba(232, 237, 247, 0.55);
     font-size: 0.95em;
     padding: 12px 20px;
+}
+
+.code-card--hero pre {
+    padding-bottom: 16px;
+}
+
+@media only screen and (max-width: 420px) {
+    .code-card pre {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .code-card code {
+        font-size: 0.8em;
+    }
 }
 
 /* Syntax accents, kept minimal: no highlighter, just spans */
@@ -1479,6 +1556,147 @@ span:not(.address__ids) + .address__ids {
     .feature-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* The agent section: three numbered steps, then the access levels */
+.agent-loop {
+    counter-reset: loop;
+    list-style: none;
+    margin-top: 10px;
+    padding: 0;
+}
+
+.agent-loop .feature {
+    counter-increment: loop;
+    padding-left: 44px;
+    position: relative;
+}
+
+.agent-loop .feature::before {
+    align-items: center;
+    background: #fff;
+    border-radius: 50%;
+    color: var(--color-ink);
+    content: counter(loop);
+    display: flex;
+    font-weight: 600;
+    height: 30px;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 30px;
+}
+
+.agent-loop .feature__title {
+    padding-top: 3px;
+}
+
+@media only screen and (max-width: 900px) {
+    .agent-loop {
+        grid-template-columns: 1fr;
+    }
+}
+
+.levels {
+    background: var(--color-ink-soft);
+    border-radius: 10px;
+    box-sizing: border-box;
+    margin-top: 44px;
+    padding: 2em 2.2em;
+}
+
+.levels__title {
+    color: #fff;
+    font-family: var(--font-title);
+    font-size: 1.7em;
+    font-weight: 600;
+    margin: 0 0 20px;
+}
+
+.levels__list {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+}
+
+.levels--four {
+    margin-top: 22px;
+}
+
+.levels--four .levels__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.levels__intro {
+    color: rgba(232, 237, 247, 0.75);
+    font-size: 1.08em;
+    margin: -10px 0 22px;
+}
+
+.levels__list > div {
+    border-top: 3px solid var(--level, #3d5278);
+    padding-top: 12px;
+}
+
+/* One hue getting stronger, as the access does */
+.levels__list > div:nth-child(2) {
+    --level: #4d74ad;
+}
+.levels__list > div:nth-child(3) {
+    --level: #6593d6;
+}
+.levels__list > div:nth-child(4) {
+    --level: #8fb8f2;
+}
+.levels__list > div:nth-child(5) {
+    --level: #cfe1fb;
+}
+
+.levels__list dt {
+    color: #fff;
+    font-size: 1.15em;
+    font-weight: 600;
+}
+
+.levels__list dd {
+    color: rgba(232, 237, 247, 0.75);
+    font-size: 1.05em;
+    margin: 4px 0 0;
+}
+
+.levels__note {
+    border-top: 1px solid rgba(232, 237, 247, 0.16);
+    color: rgba(232, 237, 247, 0.75);
+    font-size: 1.08em;
+    margin: 24px 0 0;
+    padding-top: 18px;
+}
+
+@media only screen and (max-width: 1000px) {
+    .levels__list,
+    .levels--four .levels__list {
+        gap: 16px;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media only screen and (max-width: 620px) {
+    .levels {
+        padding: 1.6em 1.4em;
+    }
+}
+
+/* The band has its own padding, so the split inside needs less at the top */
+@media only screen and (min-width: 751px) {
+    .section--ink .split__half {
+        padding-top: 20px;
+    }
+}
+
+.section--ink .cmp__foot {
+    color: rgba(232, 237, 247, 0.68);
 }
 
 /* Spec sheet: denser than .feature-grid, which gives each item a heading and
@@ -1959,6 +2177,32 @@ html:not(.currency-eur) .price-card__monthly [data-tier-price-monthly='eur'],
         grid-row: 3;
         margin-top: 6px;
     }
+}
+
+/* The installers, under the steps that use them */
+.downloads {
+    margin-top: 44px;
+    text-align: center;
+}
+
+.downloads__title {
+    font-family: var(--font-title);
+    font-size: 1.7em;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.downloads p {
+    color: var(--color-muted);
+    font-size: 1.08em;
+    margin: 0 auto;
+    max-width: 46em;
+    text-wrap: balance;
+}
+
+.downloads .btn-row {
+    justify-content: center;
+    margin-top: 20px;
 }
 
 /* ------------------------------------------------------------------ */
